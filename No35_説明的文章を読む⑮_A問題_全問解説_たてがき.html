@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「説明的文章を読む⑮」A問題｜「地球市民」って、どこに住んでいる人？</title>
+<style>
+:root{
+  --bg:#fff8e7; --ink:#3b3024; --sub:#7a6a55; --card:#ffffff;
+  --c1:#ff7b54; --cl1:#ffe6dc; --cd1:#c94f2c;
+  --c2:#ffb02e; --cl2:#fff1cf; --cd2:#b87400;
+  --c3:#4cc37a; --cl3:#dff7e7; --cd3:#1f8a4c;
+  --c4:#4aa8ff; --cl4:#dfefff; --cd4:#1f6fc4;
+  --c5:#9b7bff; --cl5:#ebe4ff; --cd5:#6b4fd1;
+  --c6:#ff6fa8; --cl6:#ffe1ee; --cd6:#c93d78;
+  --ans:#fff6b3; --ansb:#f2b600;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  background:var(--bg);
+  background-image:radial-gradient(#ffd9a8 1.6px,transparent 1.7px),radial-gradient(#ffd9a8 1.6px,transparent 1.7px);
+  background-size:28px 28px;background-position:0 0,14px 14px;
+  color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Hiragino Sans","BIZ UDPGothic","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 上のバー（横書き） ===== */
+header.top{
+  flex:none;writing-mode:horizontal-tb;background:#fff;border-bottom:3px dashed #ffd27a;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+}
+.ttl{font-weight:800;font-size:clamp(15px,2.4vmin,20px);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ttl .badge{background:#ff7b54;color:#fff;border-radius:999px;padding:2px 10px;font-size:.8em}
+nav.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{white-space:nowrap;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.chip:active{transform:translateY(2px);box-shadow:none}
+#allbtn{font:inherit;font-weight:700;font-size:13px;border:2px solid #f2b600;background:var(--ans);color:#6b4f00;border-radius:999px;padding:4px 12px;cursor:pointer}
+.bar{flex:none;height:6px;background:#ffe8c2}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7b54,#ffb02e,#4cc37a,#4aa8ff,#9b7bff,#ff6fa8);transition:width .15s}
+/* ===== 本文（縦書き） ===== */
+main.book{
+  flex:1;min-height:0;writing-mode:vertical-rl;text-orientation:mixed;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  padding:18px 22px 18px 22px;
+  font-size:clamp(16px,2.3vmin,21px);line-height:2;letter-spacing:.05em;
+  font-feature-settings:"palt" 0;
+}
+.card{
+  background:var(--card);border:3px solid var(--c,#ffb02e);border-radius:22px;
+  padding:26px 28px;margin-left:30px;box-shadow:0 6px 0 var(--cl,#ffe6c7),0 10px 24px rgba(120,80,20,.08);
+}
+.card:last-child{margin-left:4px}
+.intro{--c:#ffb02e;--cl:#fff1cf}
+.outro{--c:#4cc37a;--cl:#dff7e7}
+.mascot{font-size:2.6em;line-height:1;text-orientation:upright;margin-left:.3em}
+h2{margin:0 0 0 1.2em;font-size:1.25em;line-height:1.6}
+.intro-h{color:#b87400;background:var(--cl);border-radius:999px;padding:.5em .35em;inline-size:fit-content}
+.q h2{display:flex;flex-direction:row;align-items:center;gap:.7em;background:var(--c);color:#fff;border-radius:999px;padding:.6em .45em;margin-left:1.4em}
+.qnum{background:#fff;color:var(--cd);border-radius:999px;padding:.35em .2em;font-weight:900;display:inline-flex;flex-direction:row;align-items:center;gap:.2em}
+.qe{text-orientation:upright;font-size:1.3em;line-height:1}
+.qtitle{font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+h3{font-size:1.05em;margin:.6em 0 .2em 1em;color:var(--cd,#b87400);background:var(--cl,#fff1cf);border-radius:999px;padding:.35em .3em;inline-size:fit-content;line-height:1.7;font-weight:800}
+.h3e{text-orientation:upright;margin-bottom:.3em}
+p{margin:0 0 0 .9em}
+strong{color:var(--cd,#c94f2c);font-weight:900;background:linear-gradient(to right,transparent 55%,var(--cl,#ffe6dc) 55%)}
+.tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+ruby{ruby-align:center} rt{font-size:.5em;color:var(--sub);letter-spacing:0;opacity:.95}
+blockquote{
+  margin:.2em 0 .2em 1em;padding:.6em .7em;background:#f7f4ee;border-right:6px solid var(--c,#ffb02e);border-radius:14px;
+  color:#4a3f33;font-weight:600;
+}
+blockquote p{margin-left:1em} blockquote p:first-child{margin-left:0}
+ul{margin:.2em 0 .2em 1em;padding:0;list-style:none}
+ul.plain li{margin-left:.6em;padding-right:1.1em;position:relative}
+ul.plain li::before{content:"●";position:absolute;right:0;top:.05em;color:var(--c,#ffb02e);font-size:.7em}
+ul.choices li{margin-left:.8em;background:#faf9f6;border-radius:16px;padding:.7em .6em;border:2px dashed #e5ddd0}
+.opt-head{display:flex;flex-direction:row;align-items:center;gap:.5em}
+.kana{display:inline-block;background:var(--c,#ffb02e);color:#fff;font-weight:900;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;text-orientation:upright;letter-spacing:0;flex:none}
+.opt{font-weight:700}
+.opt-body{margin-left:.7em;color:#5a4d3e}
+/* 答え */
+.answer{margin:.4em 0 .4em 1.1em;display:flex;flex-direction:column;align-items:stretch}
+.ans-tag{background:var(--ansb);color:#fff;font-weight:900;border-radius:999px;padding:.4em .2em;inline-size:fit-content;margin-left:.5em;text-align:center}
+.ans-wrap{position:relative;background:var(--ans);border:3px solid var(--ansb);border-radius:18px;padding:.8em .7em;}
+.ans-body{font-weight:900;font-size:1.08em;color:#5a3d00;transition:filter .35s;}
+.ans-body .note{display:block;margin-left:.6em;font-size:.8em;font-weight:700;color:#8a6a1a}
+ol.num{margin:0;padding:0;list-style:none} ol.num li{margin-left:.5em} ol.num li:first-child{margin-left:0}
+.ans-body ol.num li{margin-left:.9em} .ans-body ol.num li:first-child{margin-left:0}
+ol.num .n{text-orientation:upright;color:var(--cd,#b87400);font-weight:900;margin-bottom:.2em}
+.tg{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.tg:not(:checked) ~ .ans-body{filter:blur(7px);user-select:none}
+.tg:checked ~ .reveal{display:none}
+.reveal{position:absolute;inset:0;margin:auto;display:block;inline-size:fit-content;block-size:fit-content;font:inherit;font-weight:800;font-size:.9em;
+  writing-mode:horizontal-tb;background:#fff;border:2px solid var(--ansb);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 var(--ansb);white-space:nowrap}
+.reveal:active{transform:translateY(2px);box-shadow:none}
+/* まとめ */
+ul.timeline li{margin-left:.8em;background:var(--cl);border-radius:16px;padding:.6em .5em;font-weight:700}
+.feel{text-orientation:upright;font-size:1.4em;line-height:1;margin-bottom:.35em;display:inline-block}
+.ending{margin-left:1.2em;font-weight:900;color:#1f8a4c;font-size:1.1em}
+/* ヒント */
+.hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);writing-mode:horizontal-tb;
+  background:#3b3024;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;opacity:.92;animation:bob 1.2s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.hint.gone{display:none}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media (max-width:600px){
+  header.top{gap:6px 8px}
+  .ttl{flex-basis:100%}
+  nav.chips{margin-left:0;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  nav.chips::-webkit-scrollbar{display:none}
+  #allbtn{flex:none;font-size:12px;padding:4px 10px}
+  main.book{padding:12px 14px}
+  .card{padding:18px 18px;border-radius:18px;margin-left:18px}
+  .ttl{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl"><span class="badge">国語 No.35</span>「説明的文章を読む⑮」A問題</div>
+  <nav class="chips"><a class="chip" href="#q1" style="--c:var(--c1)">問1</a><a class="chip" href="#q2" style="--c:var(--c2)">問2</a><a class="chip" href="#q3" style="--c:var(--c3)">問3</a><a class="chip" href="#q4" style="--c:var(--c4)">問4</a><a class="chip" href="#q5" style="--c:var(--c5)">問5</a><a class="chip" href="#q6" style="--c:var(--c6)">問6</a><a class="chip" href="#q7" style="--c:var(--c1)">問7</a><a class="chip" href="#q8" style="--c:var(--c2)">問8</a></nav>
+  <button id="allbtn" type="button">答えをぜんぶ見る</button>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<main class="book" id="book">
+<section class="card intro"><div class="mascot">🧒💭</div><h2 class="intro-h">「地球市民」って、どこに住んでいる人？</h2><p>「地球市民」って聞くと、宇宙船に乗る人みたいやな。でも、この文章に出てくるのは、今ここで暮らしているぼくらの話なんや。外国に住んでいなくても、世界中を旅行していなくても関係がある。じゃあ、何があったら「地球市民」なんやろ。</p><p>本文の写真を手元に置いて、問題を一つずつ見ていこ。全部を一度に分かろうとせんでもええで。各問で「どこを見たら分かるか」をたどっていくと、長い文章も少しずつ読めてくる。</p><h3><span class="h3e">💡</span>読む前に、三つの言葉だけほどいておくで</h3><ul class="plain"><li><strong>国際感覚</strong>：ここでは、自分の国だけに閉じこもらず、ほかの国との関わりを考える感覚。<ruby>筆者<rt>ひっしゃ</rt></ruby>は、外国語がすらすら話せるだけのことではない、と言っている。</li><li><strong>国益</strong>：自分の国にとっての<ruby>利益<rt>りえき</rt></ruby>。「うちの国が得をすること」と言い換えると、少しつかみやすいな。</li><li><strong>地球市民</strong>：自分の国の人だけやなく、地球上のほかの人も同じように大切にし、その人たちの暮らしを考えて行動する人。本文では、だんだんこの意味がはっきりしてくる。</li></ul><h3><span class="h3e">💡</span>長い本文、こんな順番で話が進んでいる</h3><ol class="num"><li><span class="n">①</span>外国語が話せるだけでは、国際感覚があるとは言えない。</li><li><span class="n">②</span>今は、自分の国の<ruby>利益<rt>りえき</rt></ruby>だけを守ればよい時代ではない。世界の問題を一緒に考える必要がある。</li><li><span class="n">③</span>家族、学校、地域、国……と自分の関わる集まりを広げていった、一番大きな集まりが地球。</li><li><span class="n">④</span>「地球市民」は、昔は遠い理想のようだった。でも、世界の問題を一緒に考える必要が増え、<ruby>現実<rt>げんじつ</rt></ruby>の生き方に関わるものになってきた。</li><li><span class="n">⑤</span>全世界を見て回れなくても、情報をもとに人々の暮らしを思い浮かべ、自分にできることを考えられる。</li><li><span class="n">⑥</span>地球市民かどうかは、人に認定してもらうことではない。一人ひとりの考え方や行動で決まる。</li></ol><p>たとえば、同じクラスの子だけでなく、ほかのクラスで困っている子にも「どうしたんやろ」と目を向けることはあるやん。その範囲を世界の人にまで広げて考える、という感じやね。これは意味をつかむための例。<ruby>答案<rt>とうあん</rt></ruby>を作るときは、ここから本文の言葉へ戻るで。</p></section><section class="card q" id="q1" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">1</span></span><span class="qtitle">A〜Dに入る、文と文をつなぐ言葉</span></h2><h3><span class="h3e">💡</span>四つとも同じつなぎ方、とは限らんで</h3><p>A〜Dに入る言葉を、八つの<ruby>選択肢<rt>せんたくし</rt></ruby>からそれぞれ<ruby>記号<rt>きごう</rt></ruby>で選ぶ問題や。<ruby>選択肢<rt>せんたくし</rt></ruby>は「ア＝そして、イ＝たしかに、ウ＝では、エ＝このように、オ＝しかし、カ＝もちろん、キ＝また、ク＝たとえば」。</p><p><ruby>空欄<rt>くうらん</rt></ruby>だけ見ても、どれも入りそうに見えることがある。そこで、<strong>前で何を言い、後ろで何を言っているか</strong>を比べるんや。順につなぐのか、例を出すのか、反対の話へ進むのか。それが分かったら、言葉を選びやすくなるで。</p><h3><span class="h3e">💡</span>Aの後ろは、大きな話を一つの例にしている</h3><p>Aの前へ戻ると、「自分の国の国益さえ守れればそれでよい」という時代ではなくなり、国際的問題が広く認識されるようになった、とある。</p><p>Aの後ろでは、その国際的問題の中から、<strong>世界の自然環境を守ることと、ある国の経済的利益がぶつかる場合</strong>を取り上げているな。「自分の国だけ考えていたらあかんのは、こんな場合やで」と、一つの例を見せているわけや。</p><p>ここなら「たとえば」でつながる。「そして」や「また」でも話を足す形にはなるけど、後ろの文が前の大きな話の具体例だという関係を、一番はっきり示せるのはどれやろ、と考えるんやね。</p><h3><span class="h3e">💡</span>BとCは、ひと続きで見ると分かりやすい</h3><p>Bのある段落は「それにしても」で始まっている。「地球市民」は少し理想的すぎる言葉かもしれない、といったん立ち止まるところや。</p><blockquote><p>それは美しい理想であり、あこがれであり、遠くにある目標のようなものでした。</p></blockquote><p>そして、国家のわくを超えて考えるのは、当時は難しかった、と続く。ここまでは「昔は、手の届きにくい理想だった」という話やね。Bでは、そのことをいったん認める<strong>「たしかに」</strong>が合う。</p><p>その先のCを見てみると、</p><blockquote><p>事態は刻々と変化しています。</p></blockquote><p>とある。その次の段落では、人権の意識が広まり、国際的問題が共有され、「地球市民」が<ruby>現実<rt>げんじつ</rt></ruby>に必要なものとなってきた、と続くで。「昔は遠い理想だった。でも、今は変わっている」。話が切り替わるCには<strong>「しかし」</strong>が合うんや。</p><p>Bを単独で迷ったときも、Cまで読めば、「たしかに昔はそうだった→しかし今は変わった」という組合せが見えてくるな。</p><h3><span class="h3e">💡</span>Dの後ろで、急に質問が始まっている</h3><p>Dの前では、情報を分析し、思い浮かべる力を働かせて、世界の人の<ruby>状況<rt>じょうきょう</rt></ruby>を考えられる、と説明している。</p><p>Dの後ろは、</p><blockquote><p>「地球市民とはどういう人なんでしょう」</p></blockquote><p>という問いやね。ここまでの話を受け、「それでは、どんな人のことなんやろ」と、次の問いへ進むところ。だからDには「では」を入れる。</p><h3><span class="h3e">💡</span>八つの言葉の役目を比べると</h3><ul class="plain"><li><strong>ア「そして」</strong>　前の話の続きを足すときの言葉。今回は、Aは例、Bは一度認めるところ、Cは切り替え、Dは問いへの移り変わりなので、それぞれの働きにもっと合う語がある。</li><li><strong>イ「たしかに」</strong>　「その点はそうやな」と、いったん認める言葉。昔は遠い理想だったと認めるBに合う。</li><li><strong>ウ「では」</strong>　ここまでを受けて、次の話や問いへ進む言葉。質問が始まるDに合う。</li><li><strong>エ「このように」</strong>　前に述べた例や説明をまとめる言葉。Aの後ろは、まとめではなく、これから例を出すところ。Dも、まとめの断定ではなく、新しい問いへ進んでいる。</li><li><strong>オ「しかし」</strong>　前と違う向きの話へ切り替える言葉。昔の理想から、変わってきた<ruby>現実<rt>げんじつ</rt></ruby>へ進むCに合う。</li><li><strong>カ「もちろん」</strong>　「それは当然そうやな」と認める言葉。Bにも似て見えるけど、ここは「昔は確かに遠い理想だった」と認めてから、Cで今の変化を述べる流れ。「たしかに→しかし」のつながりがよく合うな。</li><li><strong>キ「また」</strong>　同じ並びで別の話を付け足す言葉。昔と今を反対向きに比べるCには、単なる付け足しでは足りない。</li><li><strong>ク「たとえば」</strong>　大きな話を<ruby>具体的<rt>ぐたいてき</rt></ruby>な例で示す言葉。国際的問題の例を出すAに合う。</li></ul><h3><span class="h3e">💡</span>最後は、言葉を<ruby>記号<rt>きごう</rt></ruby>に戻すだけや</h3><p>Aは「例」、Bは「認める」、Cは「切り替える」、Dは「次の問い」。言葉が決まっても、答え欄は<ruby>記号<rt>きごう</rt></ruby>なので、<ruby>選択肢<rt>せんたくし</rt></ruby>の<ruby>記号<rt>きごう</rt></ruby>ともう一度組み合わせるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans1"><div class="ans-body">A＝ク　B＝イ　C＝オ　D＝ウ</div><label class="reveal" for="ans1">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q2" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">✏️</span>問<span class="tcy">2</span></span><span class="qtitle">ぬけた一段落は、どこに戻す？</span></h2><h3><span class="h3e">💡</span>長い段落やけど、最初と最後に目印がある</h3><p>示された段落を、【あ】〜【き】のどこに入れるか選ぶ問題や。段落の初めは「ですから」、終わりは「地球市民感覚」へ考え方を広げていく、という内容になっている。</p><blockquote><p>せまい国際感覚はやがてより広い視野をもつ国際感覚としての「地球市民感覚」へと、その考え方を広げていくことになるかもしれません。</p></blockquote><p>「ですから」は、前の話を理由にして、そこから言えることを続ける言葉やね。だから、<strong>段落の前に何が必要か</strong>を考えると、探す範囲をしぼれそうや。</p><h3><span class="h3e">📖</span>まず、前に欲しい話を探す</h3><p>この段落は、「地球市民」という言葉も、時代が変わるにつれて意味が育っていくはずだ、と述べている。前には、「地球市民の意味が、<ruby>現実<rt>げんじつ</rt></ruby>の変化に合わせて変わってきた」という話が欲しいな。</p><p>本文の【え】の後の段落を見ると、世界中に人権の意識が広まり、国際的問題が共有される中で、地球市民の意識が<ruby>現実<rt>げんじつ</rt></ruby>に必要なものとなってきた、とある。さらに、</p><blockquote><p>「遠くにある美しいもの」ではなく、一人ひとりの生き方や姿勢にかかわるものになりつつあります。</p></blockquote><p>と続いている。ここなら、「もう<ruby>現実<rt>げんじつ</rt></ruby>に変わってきている。ですから、これからも時代に合わせて成熟していくはず」とつながるやん。</p><p>この段落の終わった所が【お】や。</p><h3><span class="h3e">💡</span>後ろの「もちろん」まで、つなげてみる</h3><p>【お】の次の段落は、「もちろん一方で」で始まり、一人の人間にできることは限られている、と述べている。</p><p>ぬけた段落を入れると、こんな流れになるで。</p><ol class="num"><li><span class="n">①</span>地球市民の意識は、<ruby>現実<rt>げんじつ</rt></ruby>に必要なものになってきた。</li><li><span class="n">②</span>ですから、これからも時代に合わせて考え方が広がっていくはずだ。</li><li><span class="n">③</span>もちろん、一人で世界中を見て回れるわけではない。でも、情報をもとに考えることはできる。</li></ol><p>大きな見通しを述べたあとで、一人にできることの限界と方法へ進んでいる。前だけやなく、後ろにもちゃんとつながるな。</p><h3><span class="h3e">💡</span>ほかの場所が合わないのは、何が足りないから？</h3><ul class="plain"><li><strong>【あ】</strong>は、「地球市民」という言葉がまだ登場する前。時代とともにその意味が育つ話を置くには早い。</li><li><strong>【い】</strong>は、世界の問題を共有する必要の話から、地球時代への変化を説明する手前。まだ「地球市民」の意味の説明に入っていない。</li><li><strong>【う】</strong>は、自分の関わる集まりを同心円で考えた直後。このあとで、地球市民の考え方を<ruby>具体的<rt>ぐたいてき</rt></ruby>に説明するので、その説明を先に読みたいところや。</li><li><strong>【え】</strong>は、昔は遠い理想だったという話の直後。そこに「ですから」を置くより、まず本文の「<ruby>現実<rt>げんじつ</rt></ruby>に必要なものとなってきた」という変化を受けてから、将来の成熟の話へ進むほうが自然やね。</li><li><strong>【お】</strong>は、昔の理想が<ruby>現実<rt>げんじつ</rt></ruby>の生き方に関わるものへ変わった、と説明した直後。ぬけた段落の「ですから」が、この変化を受けられる。</li><li><strong>【か】</strong>は、一人の限界と、情報を使えばできることを述べた途中。その先の、世界の人の<ruby>状況<rt>じょうきょう</rt></ruby>を思い浮かべる話と離れてしまう。</li><li><strong>【き】</strong>は、「では、地球市民とはどういう人か」と問いを出した直後。ここは、その問いへの答えを続ける場所や。</li></ul><h3><span class="h3e">💡</span>答えにするのは、段落の名前だけやな</h3><p>「ですから」が受ける前の話と、後ろの「もちろん」へのつながり。両方そろった場所を、本文の<ruby>記号<rt>きごう</rt></ruby>で書くで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans2"><div class="ans-body">【お】</div><label class="reveal" for="ans2">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q3" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🔥</span>問<span class="tcy">3</span></span><span class="qtitle">情報を手がかりに働かせる、漢字三字の力</span></h2><h3><span class="h3e">💡</span>「何の力？」と「漢字三字」を分けて見る</h3><p><ruby>空欄<rt>くうらん</rt></ruby><span class="tcy">1</span>に入る言葉を、漢字三字で答える問題や。本文では同じ<ruby>空欄<rt>くうらん</rt></ruby><span class="tcy">1</span>が二度出てくる。<strong>両方に同じ言葉を入れて通るか</strong>が、かなり使える手がかりやで。</p><h3><span class="h3e">💡</span>最初の<ruby>空欄<rt>くうらん</rt></ruby>は、「情報を分析し」の後ろ</h3><p>【お】の次の段落へ戻ると、一人の人間が一生の間に<ruby>実際<rt>じっさい</rt></ruby>に見て回れる範囲は限られている、とある。そのあとが、</p><blockquote><p>入手できた情報を分析し、それを手がかりにして</p></blockquote><p><ruby>空欄<rt>くうらん</rt></ruby><span class="tcy">1</span>を「働かせてゆけば」と続くところやね。</p><p>すぐ後ろを見ると、飢えや戦争の恐怖に苦しむ人々を、<ruby>実際<rt>じっさい</rt></ruby>に見られなくても「その<ruby>状況<rt>じょうきょう</rt></ruby>に思いをはせる」ことはできる、とある。「思いをはせる」は、ここでは、離れた所の人がどんな暮らしや気持ちでいるか、心の中で思い浮かべることや。</p><h3><span class="h3e">💡</span>二度目の<ruby>空欄<rt>くうらん</rt></ruby>で、意味を確かめられる</h3><p>二度目は、「そこから自分のなすべき行動を決めていくことだってできるはず」と言った後に出てくる。</p><blockquote><p>どんな時代になっても、</p></blockquote><p><ruby>空欄<rt>くうらん</rt></ruby><span class="tcy">1</span>は「とても大切な働きをするもの」だ、とつながるで。</p><p>情報を集めるだけで終わらず、「この人は今、どう困っているんやろ」と思い浮かべ、その先の自分の行動を考える。そのために働かせる力を探しているんやな。</p><p>たとえば、友達が手をけがしたという知らせを見て、「字を書くのも大変かもしれんな」と考えることがあるやん。今その場にいなくても、分かった情報から様子を思い浮かべている。本文では、その考える範囲が世界の人に広がっているんや。</p><h3><span class="h3e">💡</span>「想像」と「創造」、ここは使い分けるで</h3><p>まだ見ていない様子を心に思い浮かべるのは「想像」。新しいものを作り出す「創造」とは、漢字が違う。「そうぞうりょく」と音だけで決めず、本文の「<ruby>状況<rt>じょうきょう</rt></ruby>に思いをはせる」と合わせたいな。</p><p>「想・像・力」で漢字三字。「想像力を働かせる」「想像力は大切な働きをする」のどちらにも通るで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans3"><div class="ans-body">想像力</div><label class="reveal" for="ans3">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q4" style="--c:var(--c4);--cl:var(--cl4);--cd:var(--cd4)"><h2><span class="qnum"><span class="qe">👉</span>問<span class="tcy">4</span></span><span class="qtitle">地球市民は、だれかに認定してもらうもの？</span></h2><h3><span class="h3e">💡</span><ruby>空欄<rt>くうらん</rt></ruby>の後ろに「ではない」があるんやな</h3><p><ruby>空欄<rt>くうらん</rt></ruby><span class="tcy">2</span>に入る表現を、ア〜エから選ぶ問題や。ここで見落としたくないのは、選んだ言葉の後ろが、</p><blockquote><p>と認定してくれるようなものではない</p></blockquote><p>となっていること。<ruby>空欄<rt>くうらん</rt></ruby>に入る文は、<ruby>筆者<rt>ひっしゃ</rt></ruby>がそのまま勧めている言葉とは限らん。<strong>だれかがそう認定してくれる、という考えを打ち消している</strong>んや。</p><h3><span class="h3e">💡</span>すぐ後ろの「そうではなくて」へ進む</h3><p>【き】の段落では、<ruby>空欄<rt>くうらん</rt></ruby>のある文の次に「そうではなくて」とある。その先に、<ruby>筆者<rt>ひっしゃ</rt></ruby>が言いたいほうが書かれているで。</p><blockquote><p>一人ひとりの生きる姿勢やものの見方、行動の仕方をめぐって定義されるべきもの</p></blockquote><p>つまり、地球市民は「<ruby>条件<rt>じょうけん</rt></ruby>をクリアしたので、あなたを合格にします」という資格のようなものやなく、その人がどう考え、どう行動するかの話なんやね。ここまで見てから<ruby>選択肢<rt>せんたくし</rt></ruby>に戻ると、何を否定する文が必要か分かるで。</p><h3><span class="h3e">🤔</span>四つとも、「だれが何を認定するか」で比べる</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「あなたは地球市民の条件をみたしているので、まちがいなく地球市民ですよ。」</span></div><div class="opt-body">他人が、<ruby>条件<rt>じょうけん</rt></ruby>を満たすかどうかを判定して地球市民だと決める文やね。これを「認定してくれるようなものではない」と打ち消せば、後ろの「一人ひとりの生きる姿勢やものの見方、行動の仕方」とぴったりつながる。</div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「あなたは国際感覚を身につけているので、まちがいなく地球市民ですよ。」</span></div><div class="opt-body">他人の認定という形は似ている。でも、これだと否定の中身が「国際感覚があれば地球市民になれる」という関係になる。直後が説明する中心は、国際感覚の有無やなく、他人の<ruby>条件<rt>じょうけん</rt></ruby>判定では決まらないということや。</div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「あなたは地球市民の条件をみたしているので、まちがいなく国際市民ですよ。」</span></div><div class="opt-body">最後が「国際市民」になっている。今答えたい問いは「地球市民とはどういう人か」やから、認定する対象の言葉がずれているな。</div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「あなたは地球に働きかけているので、まちがいなく国際的にも働きかけていますよ。」</span></div><div class="opt-body">働きかける範囲についての文で、「あなたは地球市民だ」と認定する文になっていない。問いの中心から外れるで。</div></li></ul><h3><span class="h3e">💡</span>否定の文へ戻して、つながりを見る</h3><p>「ほかのだれかが、<ruby>条件<rt>じょうけん</rt></ruby>を満たしたから地球市民だ、と認定してくれるようなものではない。そうではなく、自分の姿勢や行動に関わるものだ」。ここまでつながったら、<ruby>記号<rt>きごう</rt></ruby>にできるな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans4"><div class="ans-body">ア</div><label class="reveal" for="ans4">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q5" style="--c:var(--c5);--cl:var(--cl5);--cd:var(--cd5)"><h2><span class="qnum"><span class="qe">🕳️</span>問<span class="tcy">5</span></span><span class="qtitle">地球市民として持ちたい意識を、四十字以内で</span></h2><h3><span class="h3e">🤔</span>「何をする？」の前に、「どんな考えを持つ？」なんやな</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>①は「二一世紀に生きる私たちの生き方について考えること」。問題では、地球市民としてどんな意識を持たなければならないかを、<strong>文中の言葉を使い、四十字以内</strong>で答える。</p><p>「外国語を勉強する」「海外へ行く」みたいな行動を思いつくかもしれんけど、聞かれているのは「意識」や。だれを、どう大切にしようと考えるのか。その中身を本文から探すで。</p><h3><span class="h3e">💡</span>「地球市民は」で始まる所まで進む</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>①のすぐそばだけやと、<ruby>具体的<rt>ぐたいてき</rt></ruby>な意識の説明はまだ出ていない。「地球市民として」という<ruby>条件<rt>じょうけん</rt></ruby>があるから、本文の中で地球市民の意味を説明している所へ進むんやね。</p><p>【う】の後ろ、「地球市民は」で始まる段落に、こんな言葉がある。</p><blockquote><p>地球上で暮らすすべての人びとが人間らしく生きることをたがいに保障しあう</p></blockquote><p>「保障しあう」は、お互いに、そのように生きられるよう支え、守ろうとすること。この後ろには、「私が平和や人権を求める権利をもつのと同じく、ほかの人も同じ願いと権利がある」と続いている。</p><p>自分だけ安全ならそれでええ、とは考えず、<strong>地球上のほかの人にも、同じように平和に、人間らしく生きる権利がある</strong>と考えるんやな。</p><h3><span class="h3e">💡</span>答えに残したい材料は、三つそろっている？</h3><ol class="num"><li><span class="n">①</span><strong>だれについて</strong>：地球上に生きる、すべての人びと。</li><li><span class="n">②</span><strong>どう生きることを</strong>：人間らしく生きることを。</li><li><span class="n">③</span><strong>どうしようとする意識か</strong>：たがいに保障しあう意識。</li></ol><p>「世界の人と仲よくする意識」でも雰囲気は近そうやけど、それだけでは、本文の「人間らしく生きること」や「同じ願いと権利」が抜けてしまう。「自分の国の<ruby>利益<rt>りえき</rt></ruby>を守る意識」では、本文が広げようとしている相手を、自分の国にせばめてしまうな。</p><h3><span class="h3e">💡</span>文末を「意識。」にして、字数を確かめる</h3><p>これは丸写しの抜き出し問題ではなく、文中の言葉を使ってまとめる問題や。だから、「地球上で暮らす」を「地球上に生きる」に整え、問いに合う「意識。」を最後につけられる。</p><p>下の<ruby>答案<rt>とうあん</rt></ruby>は、<ruby>句点<rt>くてん</rt></ruby>を含めて<strong><span class="tcy">38</span>字</strong>。四十字以内に収まっているで。「すべての人びと」「人間らしく生きる」「たがいに保障しあう」の三つも残っているな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans5"><div class="ans-body">地球上に生きるすべての人びとが人間らしく生きることをたがいに保障しあう意識。</div><label class="reveal" for="ans5">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q6" style="--c:var(--c6);--cl:var(--cl6);--cd:var(--cd6)"><h2><span class="qnum"><span class="qe">🎉</span>問<span class="tcy">6</span></span><span class="qtitle">「国際的問題が広く認識される」を言い換えた所</span></h2><h3><span class="h3e">📖</span>三十五字以内で探す。でも、答え欄には五字ずつ</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>②と同じ内容の表現を、本文から<strong>三十五字以内で抜き出し、初めと終わりの五字</strong>を書く問題や。</p><p>ここ、二段階に分けるとやりやすいで。先に、意味の合う表現を最後まで見つける。次に、その表現の初めと終わりを五字ずつ取る。最初から適当な五字を探そうとすると、終わる場所が分からなくなりやすいんや。</p><h3><span class="h3e">💡</span>「認識される」って、どういうことやろ</h3><p>「認識する」は、ある物事をはっきり理解すること。「国際的問題が広く認識される」なら、自分の国だけやなく、世界の人が問題を理解するようになる、という意味やね。</p><p>この<ruby>傍線<rt>ぼうせん</rt></ruby>の次、Aの後ろでは、世界の自然<ruby>環境<rt>かんきょう</rt></ruby>と一つの国の<ruby>利益<rt>りえき</rt></ruby>がぶつかる例がある。そして、その問題を自分の国の<ruby>利益<rt>りえき</rt></ruby>だけで考えず、広い視点で考える必要を説明している。</p><p>ここは、同じ「問題」という語を目印に先へ進むと、【い】の直前で、</p><blockquote><p>時代が抱える問題を、世界の人びとと共有することでもある</p></blockquote><p>と見つかる。「世界の人びとと共有する」は、同じ問題をみんなに関わるものとして理解すること。「広く認識される」と、中身が合うな。</p><h3><span class="h3e">📖</span>「協力し合う」も近いけど、今回はどこが中心？</h3><p>【い】の後ろにも、国境を越えて協力し合う、という話がある。でも「協力」は、問題を理解したうえで、一緒に取り組むところまで進んだ言葉や。</p><p>今回の<ruby>傍線<rt>ぼうせん</rt></ruby>は「認識される」。まず、問題が世界の人に理解され、共有されることを聞いている。そこで、意味が<ruby>直接<rt>ちょくせつ</rt></ruby>重なる「世界の人びとと共有する」のある表現を選ぶんやね。</p><h3><span class="h3e">💡</span>始点と終点を決めてから、五字を取る</h3><p>抜き出す範囲は「時代が」から「とでもある」まで。<strong><span class="tcy">27</span>字</strong>なので三十五字以内や。「一つの時代を共に生きるということは、」という前半は、この言い換えの中身を聞いている部分ではないから、含めなくてええ。</p><p>初めは「時・代・が・抱・え」の五字。終わりは「と・で・も・あ・る」の五字になる。抜き出した範囲には<ruby>句点<rt>くてん</rt></ruby>を入れていないので、最後の五字に「。」を足さないで写すんや。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans6"><div class="ans-body">初め＝時代が抱え　終わり＝とでもある</div><label class="reveal" for="ans6">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q7" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">⭐</span>問<span class="tcy">7</span></span><span class="qtitle">「遠くにある美しいもの」を、本文の言葉で</span></h2><h3><span class="h3e">💡</span>何キロ離れているか、という「遠い」やろか</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>③は「遠くにある美しいもの」。これと同じ内容の表現を、<strong>三十字以内で抜き出し、初めと終わりの五字</strong>を書く問題や。</p><p>「遠い」と聞いて、場所の遠さを考えるかもしれん。でも本文は、昔の地球市民の意識が「<ruby>現実<rt>げんじつ</rt></ruby>に必要なもの」へ変わってきた、という話をしている。ここでの「遠い」は、実現するのが難しく、まだ手が届かないように感じることなんやね。</p><h3><span class="h3e">📖</span>「ではなく」があるから、前の状態へ戻る</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>のある文は、</p><blockquote><p>「遠くにある美しいもの」ではなく、一人ひとりの生き方や姿勢にかかわるものになりつつあります。</p></blockquote><p>となっている。「ではなく」「なりつつあります」が、変化の目印やな。今の生き方に関わるものになる前は、どう見られていたんやろ、と一つ前の段落へ戻るで。</p><p>すると、「世界市民」という言葉が使われ始めたときの説明に、</p><blockquote><p>美しい理想であり、あこがれであり、遠くにある目標のようなもの</p></blockquote><p>とある。この後ろでは、国家のわくを超えてものを考えることが当時は非常に難しかった、と説明されている。だから「遠くにある目標」なんや。</p><h3><span class="h3e">💡</span>似た言葉一つだけやと、何が抜ける？</h3><p>「遠くにある目標」だけを取ると、実現の難しさは表せる。でも、「美しいもの」に対応する理想やあこがれの部分が抜けてしまうな。</p><p>この表現では、「美しい理想」「あこがれ」「遠くにある目標」が、一つのものの見え方を重ねて説明している。三つをまとめて取ると、<ruby>傍線<rt>ぼうせん</rt></ruby>の「美しい」と「遠くにある」の両方に対応するで。</p><h3><span class="h3e">💡</span>三十字ぴったりの範囲から、五字ずつ</h3><p>引用した表現は、読点も含めて<strong><span class="tcy">30</span>字</strong>。指定の三十字以内に、ちょうど収まる。</p><p>後ろの「でした」まで取ると三十字を超えるので、「もの」で止めるんや。ここは一文を全部抜く指定ではないから、文の途中まででええ。</p><p>初めは「美・し・い・理・想」。終わりは「よ・う・な・も・の」。本文どおりに写したら、五字ずつになっているな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans7"><div class="ans-body">初め＝美しい理想　終わり＝ようなもの</div><label class="reveal" for="ans7">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q8" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">🌈</span>問<span class="tcy">8</span></span><span class="qtitle">地球市民の説明として「合わないもの」はどれ？</span></h2><h3><span class="h3e">💡</span>今回は、よい説明を選ぶ問題と逆やで</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>④では、地球市民を、一人ひとりの生きる姿勢やものの見方、行動の仕方で考えるべきだ、と述べている。その内容の説明として、<strong>適当でないものを一つ</strong>選ぶ問題や。</p><p>「適当でない」に線を引くつもりで読むと、選び方を取り違えにくいな。本文に合う<ruby>選択肢<rt>せんたくし</rt></ruby>は残さず、本文とずれる<ruby>選択肢<rt>せんたくし</rt></ruby>を一つ探すで。</p><h3><span class="h3e">💡</span>最後の段落だけやなく、行動の説明も合わせる</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>④のある【き】では、他人の認定ではなく、一人ひとりの姿勢や考え方、行動に関わると述べている。</p><p>そこから少し前へ戻ると、情報を手がかりに、苦しむ人の<ruby>状況<rt>じょうきょう</rt></ruby>を思い浮かべ、自分のなすべき行動を決められる、とある。さらに前の【う】の後ろには、地球上のすべての人が人間らしく生きることを、たがいに保障しあう考え方が出てくる。</p><p>この三つを合わせると、「自分はどう見るか」「ほかの人をどう考えるか」「そこからどう行動するか」が本文と合うかどうかを見られるな。</p><h3><span class="h3e">💡</span>四つを、本文とつき合わせると</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「自分の足元から世界をみつめ、地球の未来を自分の頭で考えていこうとする人。」</span></div><div class="opt-body">本文では、一人で全部を見て回れなくても、情報を手がかりに考えることができると言っている。最後にも、新しい時代をつくり、未来を切り開くことを呼びかけている。自分のいる所から世界を見つめ、自分で考えるという内容は合うで。</div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「自分の内部に生まれてくるかたよった考え方を自覚し、それと戦い続ける人。」</span></div><div class="opt-body">「かたよった考え方」は、一方だけから見てしまうこと。「自分の国の<ruby>利益<rt>りえき</rt></ruby>だけにとらわれずに」「より普遍的な視点から」という本文と比べると、自分の見方のかたよりに気づき、直そうとする方向は合っているな。「戦う」は、ここでは人と争うことやなく、自分の中のかたよりをそのままにしないことや。</div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「国際的問題の解決にむけて、身近なところからでも行動していこうとする人。」</span></div><div class="opt-body">本文には、一人のできることは限られていても、<ruby>状況<rt>じょうきょう</rt></ruby>を考え、そこから自分のなすべき行動を決められる、とある。国境を越えた協力も必要だと述べている。大きな問題だから何もしない、とは言っていないので、身近な所から行動する説明は合うな。</div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「地球市民としての考え方を得るために、常に自分の考えを人に知らせる人。」</span></div><div class="opt-body">「地球市民としての考え方を得る」という始まりは、よさそうに見えるな。でも、そのために「常に自分の考えを人に知らせる」必要があるとは、本文に書かれていない。情報をもとに世界の人の<ruby>状況<rt>じょうきょう</rt></ruby>を考え、行動を決めることと、自分の意見をいつも人に伝えることは、別のことやね。</div></li></ul><h3><span class="h3e">💡</span>「人に知らせるのは悪い」ではないんや</h3><p>エを選べるのは、人に意見を伝える行動が悪いからやないで。本文が地球市民について説明している内容に、「常に知らせる」という<ruby>条件<rt>じょうけん</rt></ruby>がないからなんや。</p><p><ruby>選択肢<rt>せんたくし</rt></ruby>に立派そうな言葉があっても、<strong>本文で説明している内容か</strong>を確かめる。今回は、その点でずれるものを一つ書くんやね。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans8"><div class="ans-body">エ</div><label class="reveal" for="ans8">👆 タップして答えを見る</label></div></div></section><section class="card outro" id="outro"><h2 class="intro-h">🧭 八問をならべてみると</h2><h3><span class="h3e">💡</span>ここまで読んだら、最初の問いへ戻れるな</h3><p>「地球市民」って、どこに住んでいる人なんやろ。</p><p>特別な場所へ引っ越した人でも、資格をもらった人でもない。今いる場所から、世界のほかの人も自分と同じように大切に考え、その人たちの<ruby>状況<rt>じょうきょう</rt></ruby>を思い浮かべて、自分にできる行動を考える。本文は、そんな一人ひとりの生き方を話していたんやね。</p><h3><span class="h3e">💡</span>次の読解でも、今日の探し方を使えそうや</h3><ul class="timeline"><li><span class="feel">💭</span>つなぐ言葉は、空欄の前と後ろの関係で決める。</li><li><span class="feel">💭</span>段落を戻すときは、前だけやなく後ろにもつなぐ。</li><li><span class="feel">💭</span>同じ空欄が二度あれば、両方に入れて意味を確かめる。</li><li><span class="feel">💭</span>「ではなく」「しかし」が出たら、何と何を比べているか見る。</li><li><span class="feel">💭</span>抜き出しは、答えの範囲を決めてから、初めと終わりを数える。</li><li><span class="feel">💭</span>選択肢は、よさそうな言葉より、本文と合うかどうかで選ぶ。</li></ul><p>もし一つだけやり直すなら、問<span class="tcy">7</span>がよさそうや。「遠くにある」を目印に前へ戻り、「美しい理想」から「ようなもの」まで見つけられるか。解説を閉じて探せたら、答えを覚えただけやなく、探し方も一つ使えたことになるで。</p><div class="ending">🎊 おつかれさま！　ここまで読めたらバッチリやで 🎊</div></section>
+</main>
+<div class="hint" id="hint">👈 左にスクロールして読んでいこう</div>
+<script>
+(function(){
+  var book=document.getElementById('book'),prog=document.getElementById('prog'),hint=document.getElementById('hint');
+  // マウスホイールの上下 → 左右スクロール
+  book.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ book.scrollLeft-=e.deltaY; e.preventDefault(); }
+  },{passive:false});
+  function upd(){
+    var max=book.scrollWidth-book.clientWidth; var x=Math.abs(book.scrollLeft);
+    prog.style.width=(max>0?Math.min(100,x/max*100):0)+'%';
+    if(x>40) hint.classList.add('gone');
+  }
+  book.addEventListener('scroll',upd); window.addEventListener('resize',upd); upd();
+  // 答えをぜんぶ見る／かくす（個別のタップはCSSだけで動く）
+  var all=document.getElementById('allbtn'),shown=false;
+  all.addEventListener('click',function(){
+    shown=!shown;
+    document.querySelectorAll('.tg').forEach(function(c){ c.checked=shown; });
+    all.textContent=shown?'答えをかくす':'答えをぜんぶ見る';
+  });
+  // 問番号ジャンプ（縦書きなので、カードの右端を画面の右端にそろえる）
+  function jump(sel,smooth){
+    var t=document.querySelector(sel); if(!t) return;
+    var pad=parseFloat(getComputedStyle(book).paddingRight)||0;
+    var d=t.getBoundingClientRect().right-(book.getBoundingClientRect().right-pad);
+    book.scrollBy({left:d,top:0,behavior:smooth?'smooth':'auto'});
+    hint.classList.add('gone');
+  }
+  document.querySelectorAll('.chip').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); jump(a.getAttribute('href'),true); });
+  });
+  // 右端（はじまり）から表示。#q3 のように指定があればそこへ
+  function start(){ if(location.hash){ jump(location.hash,false); } else { book.scrollLeft=0; } upd(); }
+  start(); window.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>
