@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「説明的文章を読む⑯」A問題｜話していたら、自分も「なるほど！」となるのはなぜ？</title>
+<style>
+:root{
+  --bg:#fff8e7; --ink:#3b3024; --sub:#7a6a55; --card:#ffffff;
+  --c1:#ff7b54; --cl1:#ffe6dc; --cd1:#c94f2c;
+  --c2:#ffb02e; --cl2:#fff1cf; --cd2:#b87400;
+  --c3:#4cc37a; --cl3:#dff7e7; --cd3:#1f8a4c;
+  --c4:#4aa8ff; --cl4:#dfefff; --cd4:#1f6fc4;
+  --c5:#9b7bff; --cl5:#ebe4ff; --cd5:#6b4fd1;
+  --c6:#ff6fa8; --cl6:#ffe1ee; --cd6:#c93d78;
+  --ans:#fff6b3; --ansb:#f2b600;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  background:var(--bg);
+  background-image:radial-gradient(#ffd9a8 1.6px,transparent 1.7px),radial-gradient(#ffd9a8 1.6px,transparent 1.7px);
+  background-size:28px 28px;background-position:0 0,14px 14px;
+  color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Hiragino Sans","BIZ UDPGothic","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 上のバー（横書き） ===== */
+header.top{
+  flex:none;writing-mode:horizontal-tb;background:#fff;border-bottom:3px dashed #ffd27a;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+}
+.ttl{font-weight:800;font-size:clamp(15px,2.4vmin,20px);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ttl .badge{background:#ff7b54;color:#fff;border-radius:999px;padding:2px 10px;font-size:.8em}
+nav.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{white-space:nowrap;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.chip:active{transform:translateY(2px);box-shadow:none}
+#allbtn{font:inherit;font-weight:700;font-size:13px;border:2px solid #f2b600;background:var(--ans);color:#6b4f00;border-radius:999px;padding:4px 12px;cursor:pointer}
+.bar{flex:none;height:6px;background:#ffe8c2}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7b54,#ffb02e,#4cc37a,#4aa8ff,#9b7bff,#ff6fa8);transition:width .15s}
+/* ===== 本文（縦書き） ===== */
+main.book{
+  flex:1;min-height:0;writing-mode:vertical-rl;text-orientation:mixed;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  padding:18px 22px 18px 22px;
+  font-size:clamp(16px,2.3vmin,21px);line-height:2;letter-spacing:.05em;
+  font-feature-settings:"palt" 0;
+}
+.card{
+  background:var(--card);border:3px solid var(--c,#ffb02e);border-radius:22px;
+  padding:26px 28px;margin-left:30px;box-shadow:0 6px 0 var(--cl,#ffe6c7),0 10px 24px rgba(120,80,20,.08);
+}
+.card:last-child{margin-left:4px}
+.intro{--c:#ffb02e;--cl:#fff1cf}
+.outro{--c:#4cc37a;--cl:#dff7e7}
+.mascot{font-size:2.6em;line-height:1;text-orientation:upright;margin-left:.3em}
+h2{margin:0 0 0 1.2em;font-size:1.25em;line-height:1.6}
+.intro-h{color:#b87400;background:var(--cl);border-radius:999px;padding:.5em .35em;inline-size:fit-content}
+.q h2{display:flex;flex-direction:row;align-items:center;gap:.7em;background:var(--c);color:#fff;border-radius:999px;padding:.6em .45em;margin-left:1.4em}
+.qnum{background:#fff;color:var(--cd);border-radius:999px;padding:.35em .2em;font-weight:900;display:inline-flex;flex-direction:row;align-items:center;gap:.2em}
+.qe{text-orientation:upright;font-size:1.3em;line-height:1}
+.qtitle{font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+h3{font-size:1.05em;margin:.6em 0 .2em 1em;color:var(--cd,#b87400);background:var(--cl,#fff1cf);border-radius:999px;padding:.35em .3em;inline-size:fit-content;line-height:1.7;font-weight:800}
+.h3e{text-orientation:upright;margin-bottom:.3em}
+p{margin:0 0 0 .9em}
+strong{color:var(--cd,#c94f2c);font-weight:900;background:linear-gradient(to right,transparent 55%,var(--cl,#ffe6dc) 55%)}
+.tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+ruby{ruby-align:center} rt{font-size:.5em;color:var(--sub);letter-spacing:0;opacity:.95}
+blockquote{
+  margin:.2em 0 .2em 1em;padding:.6em .7em;background:#f7f4ee;border-right:6px solid var(--c,#ffb02e);border-radius:14px;
+  color:#4a3f33;font-weight:600;
+}
+blockquote p{margin-left:1em} blockquote p:first-child{margin-left:0}
+ul{margin:.2em 0 .2em 1em;padding:0;list-style:none}
+ul.plain li{margin-left:.6em;padding-right:1.1em;position:relative}
+ul.plain li::before{content:"●";position:absolute;right:0;top:.05em;color:var(--c,#ffb02e);font-size:.7em}
+ul.choices li{margin-left:.8em;background:#faf9f6;border-radius:16px;padding:.7em .6em;border:2px dashed #e5ddd0}
+.opt-head{display:flex;flex-direction:row;align-items:center;gap:.5em}
+.kana{display:inline-block;background:var(--c,#ffb02e);color:#fff;font-weight:900;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;text-orientation:upright;letter-spacing:0;flex:none}
+.opt{font-weight:700}
+.opt-body{margin-left:.7em;color:#5a4d3e}
+/* 答え */
+.answer{margin:.4em 0 .4em 1.1em;display:flex;flex-direction:column;align-items:stretch}
+.ans-tag{background:var(--ansb);color:#fff;font-weight:900;border-radius:999px;padding:.4em .2em;inline-size:fit-content;margin-left:.5em;text-align:center}
+.ans-wrap{position:relative;background:var(--ans);border:3px solid var(--ansb);border-radius:18px;padding:.8em .7em;}
+.ans-body{font-weight:900;font-size:1.08em;color:#5a3d00;transition:filter .35s;}
+.ans-body .note{display:block;margin-left:.6em;font-size:.8em;font-weight:700;color:#8a6a1a}
+ol.num{margin:0;padding:0;list-style:none} ol.num li{margin-left:.5em} ol.num li:first-child{margin-left:0}
+.ans-body ol.num li{margin-left:.9em} .ans-body ol.num li:first-child{margin-left:0}
+ol.num .n{text-orientation:upright;color:var(--cd,#b87400);font-weight:900;margin-bottom:.2em}
+.tg{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.tg:not(:checked) ~ .ans-body{filter:blur(7px);user-select:none}
+.tg:checked ~ .reveal{display:none}
+.reveal{position:absolute;inset:0;margin:auto;display:block;inline-size:fit-content;block-size:fit-content;font:inherit;font-weight:800;font-size:.9em;
+  writing-mode:horizontal-tb;background:#fff;border:2px solid var(--ansb);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 var(--ansb);white-space:nowrap}
+.reveal:active{transform:translateY(2px);box-shadow:none}
+/* まとめ */
+ul.timeline li{margin-left:.8em;background:var(--cl);border-radius:16px;padding:.6em .5em;font-weight:700}
+.feel{text-orientation:upright;font-size:1.4em;line-height:1;margin-bottom:.35em;display:inline-block}
+.ending{margin-left:1.2em;font-weight:900;color:#1f8a4c;font-size:1.1em}
+/* ヒント */
+.hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);writing-mode:horizontal-tb;
+  background:#3b3024;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;opacity:.92;animation:bob 1.2s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.hint.gone{display:none}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media (max-width:600px){
+  header.top{gap:6px 8px}
+  .ttl{flex-basis:100%}
+  nav.chips{margin-left:0;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  nav.chips::-webkit-scrollbar{display:none}
+  #allbtn{flex:none;font-size:12px;padding:4px 10px}
+  main.book{padding:12px 14px}
+  .card{padding:18px 18px;border-radius:18px;margin-left:18px}
+  .ttl{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl"><span class="badge">国語 No.36</span>「説明的文章を読む⑯」A問題</div>
+  <nav class="chips"><a class="chip" href="#q1-1" style="--c:var(--c1)">問1(1)</a><a class="chip" href="#q1-2" style="--c:var(--c2)">問1(2)</a><a class="chip" href="#q2" style="--c:var(--c3)">問2</a><a class="chip" href="#q3" style="--c:var(--c4)">問3</a><a class="chip" href="#q4" style="--c:var(--c5)">問4</a><a class="chip" href="#q5" style="--c:var(--c6)">問5</a></nav>
+  <button id="allbtn" type="button">答えをぜんぶ見る</button>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<main class="book" id="book">
+<section class="card intro"><div class="mascot">🧒💭</div><h2 class="intro-h">話していたら、自分も「なるほど！」となるのはなぜ？</h2><p>友達に説明している途中で、「あ、そういうことやったんか！」と、自分のほうが分かってくること、ない？　この文章は、そんな話し合いの楽しさから始まるんや。そこから脳、世界をつなぐネットワーク、これからの生き方へと話が広がっていく。</p><p>いきなり「<ruby>神経細胞<rt>しんけいさいぼう</rt></ruby>ネットワーク」と出てきたら、ちょっと身構えるな。ここでは、<strong>脳の中で、たくさんの細胞がつながって働く仕組み</strong>ぐらいにつかんでおくと先へ進めるで。難しい言葉を全部覚えてからでないと解けない、という文章やないんや。</p><p>本文の写真を横に置いて、一問ずつ、探す場所からたどっていこ。答えは最後の黄色い欄をタップすると開くで。</p><h3><span class="h3e">💡</span>長い本文は、こんな順番でつながっている</h3><ol class="num"><li><span class="n">①</span>人と話すと、自分の知らなかったことに気づく。<ruby>筆者<rt>ひっしゃ</rt></ruby>は、それを脳の細胞のつながりの変化と結びつけて説明している。</li><li><span class="n">②</span>人に教えるときも、自分が考えていることを確かめるので、自分にとっての学びになる。</li><li><span class="n">③</span>一人で考えるより、仲間と考えをやりとりすると、間違いに気づいたり、新しい考えを生み出したりしやすい。</li><li><span class="n">④</span>コンピュータ通信ネットワークを使うと、世界の人とも情報や意見をやりとりできる。</li><li><span class="n">⑤</span>たくさんの細胞が関わり合う脳のように、世界の人も協力できるのではないか、と<ruby>筆者<rt>ひっしゃ</rt></ruby>は考える。</li><li><span class="n">⑥</span>ただし、情報を「知る」だけで満足するのは危ない。そこから考え、人とやりとりし、新しいものを生み出すことが大切。</li></ol><h3><span class="h3e">💡</span>似た言葉も、ここでは分けておくと楽やで</h3><ul class="plain"><li><strong>知る</strong>：新しい情報を得ること。「そうなんや」と分かるところ。</li><li><strong>考える</strong>：知ったことをもとに、「なぜ？」「これならどうなる？」と自分の頭を働かせること。</li><li><strong>創造する</strong>：「そうぞうする」と読む。ここでは、考えを組み合わせるなどして、新しい考えやものを生み出すこと。頭の中に様子を思い浮かべる「想像」とは、漢字も意味も違うんや。</li><li><strong>コミュニケーション</strong>：情報や気持ち、考えを伝え合うこと。この文章では、こちらから伝えるだけでなく、相手の考えを受け取って返すことも出てくるで。</li></ul><p>本文に出てくる人数や割合は、この文章で説明している当時のもの。今の世界の人数を答える問題ではないので、数字の大きさより、<strong>何と何を比べているか</strong>を見ると読みやすいな。</p></section><section class="card q" id="q1-1" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">1</span>(<span class="tcy">1</span>)</span><span class="qtitle">楽しく話しているとき、脳の中では何が起きる？</span></h2><h3><span class="h3e">💡</span>「楽しい理由」やけど、答えるのは気持ちの名前やない</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>①は「楽しく話しあったこと」。そのとき、<strong>大脳でどんなことが行われているか</strong>を、本文から十五字以内で抜き出す問題や。</p><p>「楽しいから、うれしくなる」では、気持ちを言い換えただけになるな。今回は「<ruby>大脳<rt>だいのう</rt></ruby>で」という場所の指定があるから、脳の中の働きを説明した所を探したい。</p><p>しかも「抜き出し」や。自分の言葉に直すのではなく、見つけた本文の言葉を、そのまま使うで。</p><h3><span class="h3e">💡</span><ruby>傍線<rt>ぼうせん</rt></ruby>の後ろの「それはなぜでしょうか」へ進む</h3><p>文章の初めでは、運動会や修学旅行などの楽しい思い出に、話し合ったことが関わっている、と書いている。その次に「それはなぜでしょうか」とある。ここから、楽しさの理由を説明し始めるんやね。</p><p>さらに進むと、話し合う中で、知らなかったことや気づかなかったことが与えられ、そのたびに、</p><blockquote><p>神経細胞のネットワークが活発に組みかえられます。</p></blockquote><p>とある。「話す→知らなかったことに気づく→細胞のつながりが組みかえられる」という順番が見えてきたな。</p><h3><span class="h3e">💡</span>次の文に、答えの形でまとまっている</h3><p>今の文の次には、<ruby>大脳<rt>だいのう</rt></ruby>はもともと、</p><blockquote><p>神経細胞ネットワークの組みかえ</p></blockquote><p>のためにある、と書かれている。ここなら、脳で行われていることを、一つのまとまりとして抜き出せるで。</p><p>「<ruby>神経細胞<rt>しんけいさいぼう</rt></ruby>ネットワーク」だけやと、仕組みの名前だけになってしまう。問題は「どんなことが行われるか」やから、<strong>何が起きるのかを表す「組みかえ」まで</strong>欲しいんや。</p><h3><span class="h3e">💡</span>十五字以内に入るか、数えてみる</h3><p>「<ruby>神経細胞<rt>しんけいさいぼう</rt></ruby>」が<span class="tcy">4</span>字、「ネットワーク」が<span class="tcy">6</span>字、「の」が<span class="tcy">1</span>字、「組みかえ」が<span class="tcy">4</span>字。合わせて<strong><span class="tcy">15</span>字</strong>や。ちょうど<ruby>条件<rt>じょうけん</rt></ruby>に収まっているな。</p><p>本文の「組みかえ」を、別の漢字に直したり、「こと」を付け足したりせず、そのまま写すで。これを設問に戻すと、「<ruby>神経細胞<rt>しんけいさいぼう</rt></ruby>ネットワークの組みかえが行われている」とつながる。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans1"><div class="ans-body">神経細胞ネットワークの組みかえ</div><label class="reveal" for="ans1">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q1-2" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">1</span>(<span class="tcy">2</span>)</span><span class="qtitle">話し合いの楽しさは、どんな点にある？</span></h2><h3><span class="h3e">💡</span>今度は「脳の中」から、「人と人の間」へ</h3><p>同じ<ruby>傍線<rt>ぼうせん</rt></ruby>①について、今度は、話し合うことの楽しさがどんな点にあるかを聞いている。本文から三十字以内で抜き出し、<strong>「〜点。」と続くようにして、初めと終わりの三字</strong>を書く問題や。</p><p>やることは二段階になるで。</p><ol class="num"><li><span class="n">①</span>「どんな点？」に合う表現を、最後まで見つける。</li><li><span class="n">②</span>その表現の初めと終わりを、三字ずつ取る。</li></ol><p>最初から三字だけを探すと、どこで終わるのか分からなくなる。答えの範囲を先に決めるんやね。</p><h3><span class="h3e">💡</span>「話しあいの楽しさは」を目印に進む</h3><p>問<span class="tcy">1</span>（<span class="tcy">1</span>）の先では、相手に教えると、自分が感じたり考えたりしていることを確かめることにもなる、と説明している。その次の段落に、</p><blockquote><p>こうした話しあいの楽しさは、創造の楽しさにつうじます。</p></blockquote><p>とある。設問の「話しあうことの楽しさ」と、本文の「話しあいの楽しさ」が重なっているな。ここが探す目印になりそうや。</p><p>でも、「<ruby>創造<rt>そうぞう</rt></ruby>の楽しさ」だけでは、「それって、どういう楽しさ？」とまだ迷う。続きも読むと、試してみたことがうまくいく喜びと、話したことを相手に受け入れてもらう喜びが、同じだと説明している。</p><h3><span class="h3e">💡</span>「お互いに働きかける」と「一緒に喜ぶ」の二つ</h3><p>その段落の最後には、楽しく話しているうちに、人間は、</p><blockquote><p>たがいに相手に働きかけあい、創造の喜びをわかちあっている</p></blockquote><p>と書かれている。ここなら、話し合いで何が起こり、何が楽しいのかを、両方まとめて取れるな。</p><p>「働きかけあう」は、自分から伝え、相手からも受け取り、お互いに影響を与えること。「わかちあう」は、その喜びを一緒に感じることや。片方がずっと話して、もう片方が黙って聞くだけ、という説明ではないんやね。</p><p>「相手に受け入れられる」も近いけど、それだけやと、やりとりを重ねて<ruby>創造<rt>そうぞう</rt></ruby>の喜びを一緒に味わうところまで、まとめきれていない。段落の最後のまとめまで読むと、必要な二つがそろうんや。</p><h3><span class="h3e">💡</span>「点。」につないで、終わる場所を決める</h3><p>引用した範囲は、読点を含めて<strong><span class="tcy">28</span>字</strong>。「たがいに〜わかちあっている点。」とつながるから、文末の<ruby>条件<rt>じょうけん</rt></ruby>にも合うで。</p><p>本文のその後ろにある「のです」まで取ると、「のです点。」になってしまう。だから「ている」で止めるんやね。初めは「た・が・い」、終わりは「て・い・る」の三字ずつになる。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans2"><div class="ans-body">初め＝たがい　終わり＝ている</div><label class="reveal" for="ans2">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q2" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">2</span></span><span class="qtitle">ⅠとⅡに共通して入る、漢字二字</span></h2><h3><span class="h3e">💡</span>「教える相手」は、ひとりだけやろか</h3><p>本文の<ruby>空欄<rt>くうらん</rt></ruby>ⅠとⅡに、共通して入る語を、漢字二字で抜き出す問題や。一つの<ruby>空欄<rt>くうらん</rt></ruby>だけで決めず、<strong>同じ言葉を両方に入れて通るか</strong>を見れば確かめられるな。</p><p><ruby>空欄<rt>くうらん</rt></ruby>Ⅰのある文を読むと、「他人におしえるとき、実は自分で」とある。「他人に教える」と思っていたのに、実はもう一人、教わっている人がいる、という話になっているんや。</p><h3><span class="h3e">💡</span>「何をしながら教えるか」が、その次にある</h3><p>Ⅰのすぐ後ろでは、相手に教えるために、自分が感じ、考えていることを「確かめながらつたえる」と説明している。</p><p>たとえば、友達に算数の解き方を説明しようとしたら、「ここ、なんで割るんやっけ？」と自分で確かめることがあるやん。そのうち、「あ、人数で同じように分けるからや」と、自分の理解もはっきりしてくる。</p><p>本文が説明しているのも、こういう向きの話やね。相手に教えながら、教えている本人も、自分の考えを確かめているんや。</p><h3><span class="h3e">💡</span>Ⅱでは、「何を育てるのか」を見る</h3><p>Ⅱの前には、自分の<ruby>大脳<rt>だいのう</rt></ruby>の中で、そのことに関係する<ruby>神経細胞<rt>しんけいさいぼう</rt></ruby>ネットワークが太くなり、影響力を持つようになる、とある。その結果、「自分で［Ⅱ］を育てていくことになります」と続く。</p><p>ここも、成長するのは相手だけやなく、教えている本人や。だからⅠにもⅡにも「自分」を入れると、同じ話として通るで。</p><ul class="plain"><li>Ⅰ：「実は自分で<strong>自分</strong>をおしえている」</li><li>Ⅱ：「自分で<strong>自分</strong>を育てていく」</li></ul><p>「自分で自分」って重なって見えるけど、最初の「自分で」は、だれがするか。後ろの「自分を」は、だれを教え、だれを育てるか。役目が違うので、おかしな重なりではないんやね。</p><h3><span class="h3e">💡</span>答えは、<ruby>空欄<rt>くうらん</rt></ruby>に入れる二字だけ</h3><p>本文にもある「自分」は漢字二字。ⅠとⅡのどちらにも当てはまり、他人に教えることが自分の成長にもなる、という説明につながっているな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans3"><div class="ans-body">自分</div><label class="reveal" for="ans3">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q3" style="--c:var(--c4);--cl:var(--cl4);--cd:var(--cd4)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">3</span></span><span class="qtitle"><ruby>脳細胞<rt>のうさいぼう</rt></ruby>の、どんな働き方が「よい手本」？</span></h2><h3><span class="h3e">💡</span>「何の手本か」が分かると、比べる所をしぼれる</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>②では、「君たちひとりひとりの体の中に、よい手本があります」とある。その「よい手本」とはどんなものかを、ア〜エから選ぶ問題や。</p><p>「体の中」とあるから、本文の脳の説明を探せばよさそう。でも、「脳は記憶できるから」ぐらいで選ぶと、本文が手本にしたい働き方を取り逃がすかもしれん。<strong>何を手本にして、世界の人はどうしたらよいのか</strong>までつなげたいな。</p><h3><span class="h3e">💡</span><ruby>傍線<rt>ぼうせん</rt></ruby>のすぐ後ろに、細胞の働き方がある</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>の次には、<ruby>脳細胞<rt>のうさいぼう</rt></ruby>や<ruby>中枢神経系<rt>ちゅうすうしんけいけい</rt></ruby>の細胞がたくさんある、と書かれている。そのあとが、</p><blockquote><p>それらがみごとに民主的に協調してはたらいています。</p></blockquote><p>という説明や。「<ruby>民主的<rt>みんしゅてき</rt></ruby>に<ruby>協調<rt>きょうちょう</rt></ruby>」は難しく見えるけど、ここでは、<strong>たくさんの細胞が、お互いに関わり、力を合わせて働く</strong>という点をつかむと読めるで。</p><p>さらに後ろでは、世界の人々を結びつけ、細胞と同じような<ruby>協調<rt>きょうちょう</rt></ruby>を目指すのがコンピュータ通信ネットワークだ、と述べている。脳の細胞の関わり合いを、世界の人の関わり合いの手本としているんやね。</p><h3><span class="h3e">💡</span>だから、「たくさんある」だけでは足りないんや</h3><p>細胞の数が多いだけなら、「世界にも人がたくさんいる」で終わってしまう。<ruby>筆者<rt>ひっしゃ</rt></ruby>が見ているのは、そのたくさんの細胞が、<strong>お互いを生かしながら働く</strong>こと。</p><p>これは、本文の前半で、仲間と話すと、行きづまったときに別の人が助け舟を出し、新しい組み合わせが生まれやすい、と述べていたことにもつながっているな。</p><h3><span class="h3e">💡</span>四つとも、どこが本文と合うか見てみる</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「<ruby>脳細胞<rt>のうさいぼう</rt></ruby>がすべての細胞をまとめあげ、神経ネットワークをうまく働かせていること。」</span></div><div class="opt-body">脳やネットワークという言葉は本文と同じ。でも、<ruby>脳細胞<rt>のうさいぼう</rt></ruby>が「すべての細胞をまとめあげる」という説明は、<ruby>傍線<rt>ぼうせん</rt></ruby>の後ろにはない。手本にしているのは、細胞同士の<ruby>協調<rt>きょうちょう</rt></ruby>や。まとめ役が全体を動かす説明に置き換わっているな。</div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「最も<ruby>効率的<rt>こうりつてき</rt></ruby>な細胞ネットワークが自動的に選ばれ、すばやく反応していくこと。」</span></div><div class="opt-body">「すばやく反応」は、本文の研究のやりとりにも出てくる感じがするな。でも、「最も<ruby>効率的<rt>こうりつてき</rt></ruby>な細胞ネットワークが自動的に選ばれる」という仕組みは書かれていない。手本の説明にない<ruby>条件<rt>じょうけん</rt></ruby>が加わっているで。</div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「<ruby>膨大<rt>ぼうだい</rt></ruby>な数の細胞が<ruby>相互<rt>そうご</rt></ruby>に関係しあって、お互いを生かしあいながら働いていること。」</span></div><div class="opt-body">「<ruby>膨大<rt>ぼうだい</rt></ruby>な数」は、とてもたくさんあること。「<ruby>相互<rt>そうご</rt></ruby>に」は、お互いに、という意味やね。数多くの細胞が<ruby>協調<rt>きょうちょう</rt></ruby>して働く説明と合うし、世界の人々も関わり合いながら協力する、という後ろの話にもつながる。</div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「学習したことを<ruby>脳細胞<rt>のうさいぼう</rt></ruby>が記憶しており、すぐにそれを引き出すことができること。」</span></div><div class="opt-body">覚えたことを引き出す働きは、脳の説明としてもっともらしい。でも、ここで<ruby>筆者<rt>ひっしゃ</rt></ruby>が「手本」にしているのは記憶力ではない。「世界の人々をむすびつけ」「<ruby>協調<rt>きょうちょう</rt></ruby>」を目指す話に対応していないんや。</div></li></ul><h3><span class="h3e">💡</span>「脳について正しそう」より、この本文の説明かどうか</h3><p>選ぶ決め手は、脳について知っていることやなく、<ruby>傍線<rt>ぼうせん</rt></ruby>の後ろの「<ruby>協調<rt>きょうちょう</rt></ruby>してはたらいています」。その中身を言い換え、世界の人同士のつながりにも重なるものを選べばええんやね。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans4"><div class="ans-body">ウ</div><label class="reveal" for="ans4">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q4" style="--c:var(--c5);--cl:var(--cl5);--cd:var(--cd5)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">4</span></span><span class="qtitle">「その結果」で始まる一文、A〜Dのどこへ戻す？</span></h2><h3><span class="h3e">💡</span>「何が起きた結果？」を先に考える</h3><p>入れる一文は、こんな内容やね。</p><blockquote><p>その結果、人類のくらしのありかたや考え方までが、がらりと変化すると期待されています。</p></blockquote><p>この文を、本文のA〜Dのどこに入れるか選ぶ問題や。始まりの「その結果」が目印になる。前に原因となる変化があり、後ろで、その変化の意味を説明できると、つながりそうやな。</p><p>「人類のくらし」って大きな話やけど、答えを探すときは、<strong>前の文で何ができるようになったか</strong>へ戻すと、考えやすくなるで。</p><h3><span class="h3e">💡</span>本文が比べている「一方通行」と「<ruby>双方向<rt>そうほうこう</rt></ruby>」</h3><p>Cの前の段落では、声、絵、文字、印刷、通信、ラジオ、テレビ、<ruby>衛星中継<rt>えいせいちゅうけい</rt></ruby>などが挙げられている。<ruby>筆者<rt>ひっしゃ</rt></ruby>は、それまでのメディアには、一方通行だったり、関わるのに時間がかかったりする面があった、と説明しているな。</p><p>そこで、「しかし」で話が切り替わる。コンピュータ通信ネットワークによって、時間のおくれなしに相手とやりとりできるようになった、と続くんや。</p><p>一方通行なら、一人が伝えたものを相手が受け取る向きが中心。<ruby>双方向<rt>そうほうこう</rt></ruby>なら、相手も返し、こちらもまた返す、という両向きのやりとりやね。本文は、<strong>一方通行から、同時双方向へ</strong>という違いを、大きな変化として述べている。</p><h3><span class="h3e">💡</span>Cの直前と、後ろを続けて読む</h3><p>Cの直前には、一方通行ではなく同時<ruby>双方向<rt>そうほうこう</rt></ruby>になったことが、それまでの進歩と比べて「質的に大きな違い」だ、とある。「質的に」は、ここでは、単に速さや量が増すだけでなく、やりとりの仕方そのものが変わる、ということや。</p><p>このあとに入れる文を置くと、</p><ol class="num"><li><span class="n">①</span>一方通行から、同時<ruby>双方向<rt>そうほうこう</rt></ruby>へと、伝え合い方が大きく変わった。</li><li><span class="n">②</span><strong>その結果</strong>、暮らし方や考え方まで大きく変わると期待される。</li><li><span class="n">③</span>コンピュータは自動化に使われ、その後、同時<ruby>双方向<rt>そうほうこう</rt></ruby>のコミュニケーションにも使われるようになった。</li></ol><p>とつながる。後ろの段落も、コンピュータが人と人をつなぐ役割の大きさを説明するので、同じ話題のまま進めるな。</p><h3><span class="h3e">💡</span>A・B・Dも、一度つないで比べるで</h3><ul class="plain"><li><strong>A</strong>は、「コンピュータ通信ネットワークでむすばれた情報社会には国境はない」の直後。世界規模のつながりの話ではあるけど、暮らしや考え方を変える仕組みが、この場所ではまだ十分に説明されていない。<ruby>双方向<rt>そうほうこう</rt></ruby>への変化まで読んだ後のほうが、「その結果」の原因がはっきりする。</li><li><strong>B</strong>は、<ruby>脳細胞<rt>のうさいぼう</rt></ruby>のような<ruby>協調<rt>きょうちょう</rt></ruby>を目指すのがコンピュータ通信ネットワークだ、と位置づけた直後。このあとで、過去のメディアと何が違うのかを説明する。変化の中身を読み終えてから結果を置くと、理由が通るな。</li><li><strong>C</strong>は、一方通行から同時<ruby>双方向<rt>そうほうこう</rt></ruby>への違いを述べた直後。挿入文の「暮らし方や考え方まで変わる」を引き起こす変化が、すぐ前で<ruby>具体的<rt>ぐたいてき</rt></ruby>に説明されている。</li><li><strong>D</strong>は、人と人をつなぐ役割が大きかったという説明の直後。ここに置きたくなるかもしれん。でも、挿入文の「その結果」は、直前で<ruby>双方向<rt>そうほうこう</rt></ruby>への変化を述べ終えたCなら、より<ruby>直接<rt>ちょくせつ</rt></ruby>受けられる。Dの後ろは、便利になった社会で、知るだけで満足する危険へ話を進めるところや。</li></ul><h3><span class="h3e">💡</span>「結果」の前には、その結果を生む変化を</h3><p>「その結果」が何を受けるのかを言葉にすると、「一方通行から同時<ruby>双方向<rt>そうほうこう</rt></ruby>へ変わったこと」。その説明が終わった所を、<ruby>記号<rt>きごう</rt></ruby>で答えるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans5"><div class="ans-body">C</div><label class="reveal" for="ans5">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q5" style="--c:var(--c6);--cl:var(--cl6);--cd:var(--cd6)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">5</span></span><span class="qtitle">「人間らしく考え、<ruby>創造<rt>そうぞう</rt></ruby>する」を、三十五字以内で</span></h2><h3><span class="h3e">💡</span>入れる言葉二つと、最後の形を先に見る</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>③は「人間らしく考え、人間らしく<ruby>創造<rt>そうぞう</rt></ruby>すれば」。その意味を、<strong>「知る」「コミュニケーション」を必ず使い、三十五字以内</strong>で答える問題や。後ろに「こと」と続くようにする、という<ruby>条件<rt>じょうけん</rt></ruby>もある。</p><p>長く説明しようとする前に、「何を知って、そのあと何をするか」を順につなぐと、<ruby>答案<rt>とうあん</rt></ruby>にしやすいな。</p><h3><span class="h3e">💡</span><ruby>傍線<rt>ぼうせん</rt></ruby>の前に、やってしまいそうなことが書かれている</h3><p>最後の段落へ戻ると、情報社会では、いろいろなものをたやすく知れる、と書かれている。でも、そこから先に「危険」も出てくるで。</p><blockquote><p>考えることを知ることにすりかえてそれで満足し、いかにも考えたかのようにおもいこむ危険</p></blockquote><p>ここ、言葉が難しいけど、「知っただけやのに、ちゃんと考えたつもりになる」ということなんや。</p><p>たとえば、工作の作り方を読んで「なるほど」と思うことと、「この材料しかなかったら、どう工夫しよう？」と考えることは、同じではないやん。情報を得るのは始まりで、そこから自分の頭を使うところが、まだ残っているんやね。</p><h3><span class="h3e">💡</span>「知るのはよくない」ではなく、その先がある</h3><p>続きには、</p><blockquote><p>知ることができるようになっただけ、それをもとに考えるのが人間らしさではないでしょうか。</p></blockquote><p>とある。「それをもとに」の「それ」は、知ることができるようになった情報や。だから<ruby>答案<rt>とうあん</rt></ruby>の前半は、<strong>知ることをもとに考える</strong>と作れそうやな。</p><p>でも、これだけでは「<ruby>創造<rt>そうぞう</rt></ruby>する」の中身と、指定語の「コミュニケーション」がまだ入っていない。前半で説明していた話し合いの楽しさや、仲間と進めるグループワークの段落も思い出すで。</p><p>そこには、人と話すと新しい発見があり、グループなら、間違いが早く分かって、意味のある新しい組み合わせ、つまり<ruby>創造<rt>そうぞう</rt></ruby>が生まれやすい、と書かれていた。<strong>知ったことを考え、伝え合いながら、新しい発想を生み出す</strong>。これなら、文章の前と後ろがつながるな。</p><h3><span class="h3e">💡</span>三つの材料を、順番につなぐ</h3><ol class="num"><li><span class="n">①</span>出発点は、<strong>知ること</strong>。</li><li><span class="n">②</span>知ったことをもとに、<strong>考える</strong>。</li><li><span class="n">③</span><strong>コミュニケーション</strong>を通して、<strong>新しい発想を生み出す</strong>。</li></ol><p>「<ruby>発想<rt>はっそう</rt></ruby>」は、考えやアイデアのことや。この順番なら、指定語二つも入り、「考える」と「<ruby>創造<rt>そうぞう</rt></ruby>する」の両方を説明できる。</p><p>「たくさんの情報を知り、コミュニケーションを楽しむ」だけやと、何を考え、何を生み出すかが抜けてしまう。「知ったことを覚える」だけでも、本文が最後に述べる人間らしさまで進んでいないんやね。</p><h3><span class="h3e">💡</span>「こと」は<ruby>答案<rt>とうあん</rt></ruby>の外につくので、ここで重ねない</h3><p>下の<ruby>答案<rt>とうあん</rt></ruby>は、読点を含めて<strong><span class="tcy">34</span>字</strong>。三十五字以内に収まり、「知る」「コミュニケーション」が両方入っている。</p><p>最後は「生み出す」で止めるで。設問の「こと」を続けると、「知ることをもとに考え、コミュニケーションを通して新しい<ruby>発想<rt>はっそう</rt></ruby>を生み出すこと」となる。聞かれた内容に合い、文の形もつながっているな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans6"><div class="ans-body">知ることをもとに考え、コミュニケーションを通して新しい発想を生み出す</div><label class="reveal" for="ans6">👆 タップして答えを見る</label></div></div></section><section class="card outro" id="outro"><h2 class="intro-h">🧭 五問をならべてみると</h2><h3><span class="h3e">💡</span>「説明していたら、自分も分かった」の先にあった話</h3><p>最初は、友達と話す楽しさの話やったな。そこから、相手に教えると自分の考えも確かめられること、伝え合うと新しい考えを生み出せることへ進んだ。</p><p>ネットワークで知れることが増えても、知っただけで「もう考えた」と思わない。その情報を使って自分で考え、人と伝え合い、新しい<ruby>発想<rt>はっそう</rt></ruby>を生み出す。文章の最後は、そんな生き方につながっていたんやね。</p><h3><span class="h3e">💡</span>今日の問題で使った探し方、次にも使えそうや</h3><ul class="timeline"><li><span class="feel">💭</span>「何が行われる？」には、ものの名前だけでなく、動きや変化まで残す。</li><li><span class="feel">💭</span>抜き出しは、答える範囲を決めてから、初めと終わりを数える。</li><li><span class="feel">💭</span>同じ言葉を二か所に入れる問題は、両方の文につないで確かめる。</li><li><span class="feel">💭</span>「手本」は、何についての手本なのかを前後につなぐ。</li><li><span class="feel">💭</span>「その結果」の前には、その結果を生む原因がある。</li><li><span class="feel">💭</span>記述は、必要な言葉、字数、最後につく文末を分けて見る。</li></ul><p>最後に、解説を閉じて、「知る」と「考える」の違いを一つ、自分の例で言ってみたらどうやろ。文章の言葉を覚えるだけでなく、自分で使ってみると、今回の<ruby>筆者<rt>ひっしゃ</rt></ruby>が言っていたことにも一歩近づけそうやな。</p><div class="ending">🎊 おつかれさま！　ここまで読めたらバッチリやで 🎊</div></section>
+</main>
+<div class="hint" id="hint">👈 左にスクロールして読んでいこう</div>
+<script>
+(function(){
+  var book=document.getElementById('book'),prog=document.getElementById('prog'),hint=document.getElementById('hint');
+  // マウスホイールの上下 → 左右スクロール
+  book.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ book.scrollLeft-=e.deltaY; e.preventDefault(); }
+  },{passive:false});
+  function upd(){
+    var max=book.scrollWidth-book.clientWidth; var x=Math.abs(book.scrollLeft);
+    prog.style.width=(max>0?Math.min(100,x/max*100):0)+'%';
+    if(x>40) hint.classList.add('gone');
+  }
+  book.addEventListener('scroll',upd); window.addEventListener('resize',upd); upd();
+  // 答えをぜんぶ見る／かくす（個別のタップはCSSだけで動く）
+  var all=document.getElementById('allbtn'),shown=false;
+  all.addEventListener('click',function(){
+    shown=!shown;
+    document.querySelectorAll('.tg').forEach(function(c){ c.checked=shown; });
+    all.textContent=shown?'答えをかくす':'答えをぜんぶ見る';
+  });
+  // 問番号ジャンプ（縦書きなので、カードの右端を画面の右端にそろえる）
+  function jump(sel,smooth){
+    var t=document.querySelector(sel); if(!t) return;
+    var pad=parseFloat(getComputedStyle(book).paddingRight)||0;
+    var d=t.getBoundingClientRect().right-(book.getBoundingClientRect().right-pad);
+    book.scrollBy({left:d,top:0,behavior:smooth?'smooth':'auto'});
+    hint.classList.add('gone');
+  }
+  document.querySelectorAll('.chip').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); jump(a.getAttribute('href'),true); });
+  });
+  // 右端（はじまり）から表示。#q3 のように指定があればそこへ
+  function start(){ if(location.hash){ jump(location.hash,false); } else { book.scrollLeft=0; } upd(); }
+  start(); window.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>
