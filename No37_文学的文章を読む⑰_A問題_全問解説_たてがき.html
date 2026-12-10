@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「文学的文章を読む⑰」A問題｜言えなかった「味方やけん」の代わりに</title>
+<style>
+:root{
+  --bg:#fff8e7; --ink:#3b3024; --sub:#7a6a55; --card:#ffffff;
+  --c1:#ff7b54; --cl1:#ffe6dc; --cd1:#c94f2c;
+  --c2:#ffb02e; --cl2:#fff1cf; --cd2:#b87400;
+  --c3:#4cc37a; --cl3:#dff7e7; --cd3:#1f8a4c;
+  --c4:#4aa8ff; --cl4:#dfefff; --cd4:#1f6fc4;
+  --c5:#9b7bff; --cl5:#ebe4ff; --cd5:#6b4fd1;
+  --c6:#ff6fa8; --cl6:#ffe1ee; --cd6:#c93d78;
+  --ans:#fff6b3; --ansb:#f2b600;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  background:var(--bg);
+  background-image:radial-gradient(#ffd9a8 1.6px,transparent 1.7px),radial-gradient(#ffd9a8 1.6px,transparent 1.7px);
+  background-size:28px 28px;background-position:0 0,14px 14px;
+  color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Hiragino Sans","BIZ UDPGothic","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 上のバー（横書き） ===== */
+header.top{
+  flex:none;writing-mode:horizontal-tb;background:#fff;border-bottom:3px dashed #ffd27a;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+}
+.ttl{font-weight:800;font-size:clamp(15px,2.4vmin,20px);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ttl .badge{background:#ff7b54;color:#fff;border-radius:999px;padding:2px 10px;font-size:.8em}
+nav.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{white-space:nowrap;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.chip:active{transform:translateY(2px);box-shadow:none}
+#allbtn{font:inherit;font-weight:700;font-size:13px;border:2px solid #f2b600;background:var(--ans);color:#6b4f00;border-radius:999px;padding:4px 12px;cursor:pointer}
+.bar{flex:none;height:6px;background:#ffe8c2}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7b54,#ffb02e,#4cc37a,#4aa8ff,#9b7bff,#ff6fa8);transition:width .15s}
+/* ===== 本文（縦書き） ===== */
+main.book{
+  flex:1;min-height:0;writing-mode:vertical-rl;text-orientation:mixed;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  padding:18px 22px 18px 22px;
+  font-size:clamp(16px,2.3vmin,21px);line-height:2;letter-spacing:.05em;
+  font-feature-settings:"palt" 0;
+}
+.card{
+  background:var(--card);border:3px solid var(--c,#ffb02e);border-radius:22px;
+  padding:26px 28px;margin-left:30px;box-shadow:0 6px 0 var(--cl,#ffe6c7),0 10px 24px rgba(120,80,20,.08);
+}
+.card:last-child{margin-left:4px}
+.intro{--c:#ffb02e;--cl:#fff1cf}
+.outro{--c:#4cc37a;--cl:#dff7e7}
+.mascot{font-size:2.6em;line-height:1;text-orientation:upright;margin-left:.3em}
+h2{margin:0 0 0 1.2em;font-size:1.25em;line-height:1.6}
+.intro-h{color:#b87400;background:var(--cl);border-radius:999px;padding:.5em .35em;inline-size:fit-content}
+.q h2{display:flex;flex-direction:row;align-items:center;gap:.7em;background:var(--c);color:#fff;border-radius:999px;padding:.6em .45em;margin-left:1.4em}
+.qnum{background:#fff;color:var(--cd);border-radius:999px;padding:.35em .2em;font-weight:900;display:inline-flex;flex-direction:row;align-items:center;gap:.2em}
+.qe{text-orientation:upright;font-size:1.3em;line-height:1}
+.qtitle{font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+h3{font-size:1.05em;margin:.6em 0 .2em 1em;color:var(--cd,#b87400);background:var(--cl,#fff1cf);border-radius:999px;padding:.35em .3em;inline-size:fit-content;line-height:1.7;font-weight:800}
+.h3e{text-orientation:upright;margin-bottom:.3em}
+p{margin:0 0 0 .9em}
+strong{color:var(--cd,#c94f2c);font-weight:900;background:linear-gradient(to right,transparent 55%,var(--cl,#ffe6dc) 55%)}
+.tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+ruby{ruby-align:center} rt{font-size:.5em;color:var(--sub);letter-spacing:0;opacity:.95}
+blockquote{
+  margin:.2em 0 .2em 1em;padding:.6em .7em;background:#f7f4ee;border-right:6px solid var(--c,#ffb02e);border-radius:14px;
+  color:#4a3f33;font-weight:600;
+}
+blockquote p{margin-left:1em} blockquote p:first-child{margin-left:0}
+ul{margin:.2em 0 .2em 1em;padding:0;list-style:none}
+ul.plain li{margin-left:.6em;padding-right:1.1em;position:relative}
+ul.plain li::before{content:"●";position:absolute;right:0;top:.05em;color:var(--c,#ffb02e);font-size:.7em}
+ul.choices li{margin-left:.8em;background:#faf9f6;border-radius:16px;padding:.7em .6em;border:2px dashed #e5ddd0}
+.opt-head{display:flex;flex-direction:row;align-items:center;gap:.5em}
+.kana{display:inline-block;background:var(--c,#ffb02e);color:#fff;font-weight:900;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;text-orientation:upright;letter-spacing:0;flex:none}
+.opt{font-weight:700}
+.opt-body{margin-left:.7em;color:#5a4d3e}
+/* 答え */
+.answer{margin:.4em 0 .4em 1.1em;display:flex;flex-direction:column;align-items:stretch}
+.ans-tag{background:var(--ansb);color:#fff;font-weight:900;border-radius:999px;padding:.4em .2em;inline-size:fit-content;margin-left:.5em;text-align:center}
+.ans-wrap{position:relative;background:var(--ans);border:3px solid var(--ansb);border-radius:18px;padding:.8em .7em;}
+.ans-body{font-weight:900;font-size:1.08em;color:#5a3d00;transition:filter .35s;}
+.ans-body .note{display:block;margin-left:.6em;font-size:.8em;font-weight:700;color:#8a6a1a}
+ol.num{margin:0;padding:0;list-style:none} ol.num li{margin-left:.5em} ol.num li:first-child{margin-left:0}
+.ans-body ol.num li{margin-left:.9em} .ans-body ol.num li:first-child{margin-left:0}
+ol.num .n{text-orientation:upright;color:var(--cd,#b87400);font-weight:900;margin-bottom:.2em}
+.tg{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.tg:not(:checked) ~ .ans-body{filter:blur(7px);user-select:none}
+.tg:checked ~ .reveal{display:none}
+.reveal{position:absolute;inset:0;margin:auto;display:block;inline-size:fit-content;block-size:fit-content;font:inherit;font-weight:800;font-size:.9em;
+  writing-mode:horizontal-tb;background:#fff;border:2px solid var(--ansb);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 var(--ansb);white-space:nowrap}
+.reveal:active{transform:translateY(2px);box-shadow:none}
+/* まとめ */
+ul.timeline li{margin-left:.8em;background:var(--cl);border-radius:16px;padding:.6em .5em;font-weight:700}
+.feel{text-orientation:upright;font-size:1.4em;line-height:1;margin-bottom:.35em;display:inline-block}
+.ending{margin-left:1.2em;font-weight:900;color:#1f8a4c;font-size:1.1em}
+/* ヒント */
+.hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);writing-mode:horizontal-tb;
+  background:#3b3024;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;opacity:.92;animation:bob 1.2s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.hint.gone{display:none}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media (max-width:600px){
+  header.top{gap:6px 8px}
+  .ttl{flex-basis:100%}
+  nav.chips{margin-left:0;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  nav.chips::-webkit-scrollbar{display:none}
+  #allbtn{flex:none;font-size:12px;padding:4px 10px}
+  main.book{padding:12px 14px}
+  .card{padding:18px 18px;border-radius:18px;margin-left:18px}
+  .ttl{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl"><span class="badge">国語 No.37</span>「文学的文章を読む⑰」A問題</div>
+  <nav class="chips"><a class="chip" href="#q1" style="--c:var(--c1)">問1</a><a class="chip" href="#q2" style="--c:var(--c2)">問2</a><a class="chip" href="#q3" style="--c:var(--c3)">問3</a><a class="chip" href="#q4" style="--c:var(--c4)">問4</a><a class="chip" href="#q5" style="--c:var(--c5)">問5</a><a class="chip" href="#q6" style="--c:var(--c6)">問6</a><a class="chip" href="#q7" style="--c:var(--c1)">問7</a><a class="chip" href="#q8" style="--c:var(--c2)">問8</a><a class="chip" href="#q9" style="--c:var(--c3)">問9</a></nav>
+  <button id="allbtn" type="button">答えをぜんぶ見る</button>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<main class="book" id="book">
+<section class="card intro"><div class="mascot">🧒💭</div><h2 class="intro-h">言えなかった「味方やけん」の代わりに</h2><p>千代子のためを思って言ったはずなのに、言葉がうまく届かない。飴を渡したのに、その理由をうまく説明できない。篤義の気持ちは、そんなふうに何度もつまずくんや。</p><p>この話では、「やさしい気持ちがある」と「その気持ちを相手に伝え、<ruby>実際<rt>じっさい</rt></ruby>に動ける」は、同じではない。<strong>何を思ったか、何と言ったか、何をしたか</strong>を分けると、篤義の変化が見えてくるで。</p><h3><span class="h3e">💡</span>名前と、家のことを先に整理するな</h3><ul class="plain"><li><strong>篤義</strong>：千代子に「アツ君」と呼ばれる男の子。</li><li><strong>千代子</strong>：家計を支える母や、<ruby>療養<rt>りょうよう</rt></ruby>する父を助け、学校を休んで弟妹の世話をすることもある。</li><li><strong>篤義の父、秀男</strong>：篤義を店へ呼ぶ。最後は、先へ行くぞと声をかける。</li></ul><p>篤義は千代子の家の事情を知っている。自分も以前、同じように仲間から外される立場にいたので、千代子への嫌がらせを見て、他人事とは思えなくなっているんやね。</p><h3><span class="h3e">💡</span>二つの場面を、つなげて読む</h3><ol class="num"><li><span class="n">①</span>篤義は、千代子へ「バスで帰ったら」とすすめる。千代子が困ったように見え、篤義はうまく言葉を続けられない。</li><li><span class="n">②</span>千代子が「毎日歩いている」と言い、かえって篤義の言葉を助ける。</li><li><span class="n">③</span>父に呼ばれて店へ行く途中で、篤義は、千代子が受ける嫌がらせを思う。</li><li><span class="n">④</span>飴を持って店から走り出し、大きな声で千代子を呼び止める。</li><li><span class="n">⑤</span>飴を渡す理由を父の言いつけだと説明し、帰りながら「ウソ言うてしもうた」と沈む。</li></ol><p>「人から見られていること」と「千代子を助けたいこと」が、篤義の中でぶつかっている。この二つを頭の片隅に置くと、長い気持ちの説明も追いやすいで。</p></section><section class="card q" id="q1" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">1</span></span><span class="qtitle">千代子の、何を考えずに、何を言ってしまった？</span></h2><h3><span class="h3e">🤔</span>二つの<ruby>空欄<rt>くうらん</rt></ruby>で、聞かれていることが違う</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>①では、篤義は、不用意に千代子の気持ちを傷つけたように思っている。まとめ文は「千代子の［A］を考えないで、千代子に対して、［B］こと。」やね。</p><p>Aは本文から三〜五字、Bは本文の言葉をできるだけ使い、八〜十一字。<strong>考えていなかった事情</strong>と、<strong>実際にした発言</strong>を分けて入れる問題や。</p><h3><span class="h3e">📖</span>「お金ももったいないし」の前へ戻る</h3><p>篤義は、一里ほどある距離を一人で歩くのは寂しいだろうから、バスで帰ったらどうか、とすすめている。すると千代子は、バスを待つ間に着くし、お金ももったいない、と返す。</p><p>本文の初めには、千代子の父が<ruby>療養<rt>りょうよう</rt></ruby>中で、母が働いて家計を支えていることが書かれている。その後にも、篤義は「千代子の家の事情」を知ってしまった、とある。この言葉が、Aへ入れる材料になるな。</p><h3><span class="h3e">💡</span>心配したつもりでも、相手の事情を忘れていた</h3><p>篤義は、悪意で言ったわけではない。でも、バス代も惜しまなければならない家の事情を十分に考えず、乗ったらよいとすすめてしまった。そのため、千代子の顔が苦しげにゆがんだように見えて、次の言葉が出ないんやね。</p><p>ここでは「本当に傷ついたと千代子が言った」とまでは書かれていない。<strong>篤義が、傷つけたように思った</strong>場面として読むで。</p><h3><span class="h3e">💡</span>Aはそのまま、Bは字数に合う形へ</h3><p>Aの「家の事情」は<strong><span class="tcy">4</span>字</strong>。Bは「バスに乗るようすすめた」なら<strong><span class="tcy">11</span>字</strong>で、指定範囲に収まる。「こと」を続けると「バスに乗るようすすめたこと」となり、文の形も合うな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans1"><div class="ans-body">A＝家の事情　B＝バスに乗るようすすめた</div><label class="reveal" for="ans1">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q2" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">✏️</span>問<span class="tcy">2</span></span><span class="qtitle">篤義のほうが「しょげたような返事」をした理由</span></h2><h3><span class="h3e">💡</span>返事をしている人を、ここで確かめるな</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>②で「うん。そうじゃね」と返しているのは篤義や。「篤義のほうが」とあるのは、その直前に、千代子のほうが助け舟を出しているから。<strong>気遣うはずだった篤義が、逆に気遣われた</strong>という順番になっているんやね。</p><p>なぜ篤義がしょげたのかを、五つから選ぶ問題や。</p><h3><span class="h3e">🤔</span>助け舟の前に、何を言えなくなった？</h3><p>篤義は、バスのすすめで千代子の気持ちを傷つけたように感じ、次の言葉を探した。でも、自分の気持ちに合う言葉が見つからず、しどろもどろになる。そこへ、千代子のほうが「うちらあ、毎日歩きよるぜ」と、話をつないでくれる。</p><p>悪意はなかったのに、相手を傷つけたかもしれない。それを自分でうまく言い直せず、相手に話を助けてもらって終わる。篤義には、気まずさと落ち込みが残るな。</p><h3><span class="h3e">💡</span>五つの説明を、<ruby>実際<rt>じっさい</rt></ruby>のやりとりと比べる</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">大切に思って言ったのに、千代子が自分の気持ちを十分に理解してくれなかったから、とする。これでは、理解してくれない相手の側へ理由を置いてしまう。篤義が気にしているのは、自分の言い方と、その後に言葉を出せないことや。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">千代子は篤義の言葉をよけいなお世話だと感じている、と分かったから、とする。千代子がそう拒絶したとは書かれていない。助け舟まで出しているな。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">千代子が好きだと表現できず、かえって傷つけたから、とする。ここは、好きという告白をしようとして失敗した場面とは説明されていない。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">千代子を意外にも傷つけたと思いながら、それをまったく弁解できず終わったから、とする。本文の、言葉を探してしどろもどろになり、相手の助け舟を受ける流れと合うで。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">オ</span><span class="opt">歩くのを当然と考える千代子が、篤義を常識外れだと誤解していることが分かったから、とする。篤義をそんな人だと評価する千代子の言葉はないな。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>他人の気持ちを決めつけず、自分の言葉の行き詰まりへ</h3><p>選ぶ理由は、千代子に怒られたからでも、嫌われたと確定したからでもない。傷つけたように思ったのに、気持ちをうまく言い直せなかったから。本文で確かめられる篤義の様子を、そのまま説明した<ruby>記号<rt>きごう</rt></ruby>を書くで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans2"><div class="ans-body">エ</div><label class="reveal" for="ans2">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q3" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🔥</span>問<span class="tcy">3</span></span><span class="qtitle">「自分の代役」が千代子へ回ったとは？</span></h2><h3><span class="h3e">💡</span>何の役を、前に篤義がしていた？</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>③の内容を、本文から八字で抜き出す問題や。「代役」は、ここでは舞台で代わりに演じる役者の話ではなく、前は自分が置かれていた立場を、別の人が引き受けるようになった、というたとえなんやね。</p><h3><span class="h3e">📖</span>同じ文の、前半へ戻る</h3><p>千代子が転校してきたのは二年生の秋。それまで篤義は、</p><blockquote><p>除け者役の一番手</p></blockquote><p>を演じさせられていた、とある。千代子が来た後、その扱いの中心が千代子に移り、篤義は一種の<ruby>安堵感<rt>あんどかん</rt></ruby>を持ったんや。</p><h3><span class="h3e">💡</span>「代わって助けてくれた」とは違う</h3><p>千代子が、自分から篤義を助けるために嫌がらせを引き受けたとは書かれていない。周りの子たちが、仲間外れにする相手を変えた、ということや。だから「代役」は、本人が望んで選んだ役とは限らないんやね。</p><h3><span class="h3e">💡</span>八字ちょうどを、本文どおりに</h3><p>「除・け・者・役・の・一・番・手」で<strong><span class="tcy">8</span>字</strong>。「嫌がらせを受ける子」と自分で言い換えず、抜き出し<ruby>条件<rt>じょうけん</rt></ruby>に合わせるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans3"><div class="ans-body">除け者役の一番手</div><label class="reveal" for="ans3">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q4" style="--c:var(--c4);--cl:var(--cl4);--cd:var(--cd4)"><h2><span class="qnum"><span class="qe">👉</span>問<span class="tcy">4</span></span><span class="qtitle">篤義の「<ruby>安堵感<rt>あんどかん</rt></ruby>」は、後に何へ変わった？</span></h2><h3><span class="h3e">📖</span>安心した気持ちの、その後を探す</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>④の「一種の<ruby>安堵感<rt>あんどかん</rt></ruby>」が後に何へ変わったかを、六〜十字で抜き出す問題や。「<ruby>安堵感<rt>あんどかん</rt></ruby>」は、ほっと安心する感じ。まず、何について安心したのかを戻って確かめるで。</p><h3><span class="h3e">💡</span>千代子が代わりに狙われ、自分はほっとしていた</h3><p>それまで自分が仲間外れの中心だったのに、千代子へその立場が移った。篤義は、そのときは安心している。ところが後で、千代子の家の事情を知る。自分の家と似た苦しさを知るほど、千代子への嫌がらせが気になってくるんやね。</p><p>続きには、千代子に加えられる<ruby>差別<rt>さべつ</rt></ruby>や<ruby>迫害<rt>はくがい</rt></ruby>を、</p><blockquote><p>自分の中の痛み</p></blockquote><p>に加えるようになっていた、とある。</p><h3><span class="h3e">💡</span>「かわいそう」で、外から見ているだけやない</h3><p>篤義は、自分も同じような立場を<ruby>経験<rt>けいけん</rt></ruby>している。だから、千代子の苦しみを、遠くの人の<ruby>出来事<rt>できごと</rt></ruby>として見ていられなくなった。ほっとした安心が、相手を自分と重ねる痛みに変わっているんやな。</p><h3><span class="h3e">💡</span>指定の字数に、表現全体が収まる</h3><p>「自・分・の・中・の・痛・み」で<strong><span class="tcy">7</span>字</strong>。六〜十字の<ruby>条件<rt>じょうけん</rt></ruby>に合う。「痛み」だけでは、だれの痛みになったのかが抜けるので、前からひとまとまりで取るで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans4"><div class="ans-body">自分の中の痛み</div><label class="reveal" for="ans4">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q5" style="--c:var(--c5);--cl:var(--cl5);--cd:var(--cd5)"><h2><span class="qnum"><span class="qe">🕳️</span>問<span class="tcy">5</span></span><span class="qtitle">「ここでも自分と闘わねばならなかった」篤義の状態</span></h2><h3><span class="h3e">💡</span>相手とけんかしている場面やろか</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>⑤の状態に合う説明を、五つから選ぶ問題や。「自分と闘う」だから、<ruby>実際<rt>じっさい</rt></ruby>に相手と殴り合っているわけではない。自分の中にどんな気持ちが二つあるかを、前後から見たいな。</p><h3><span class="h3e">💡</span>助けたい。でも、踏み出すのが怖い</h3><p>篤義は、千代子への嫌がらせを見るたび、歯を食いしばったり、<ruby>拳<rt>こぶし</rt></ruby>を握りしめたりしている。それほど腹立たしいし、他人事にはできない。</p><p>でも、千代子に意地悪なことを言う者を、じっと見ているだけ。相手の目は、自分の背後の人たちを意識していると分かる。篤義もまた、行動に踏み出すことを極度に恐れているんや。</p><h3><span class="h3e">💡</span>五つの状態を、動作と比べる</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「反省している状態」　過去の自分を見直す気持ちだけが中心ではない。今、目の前の嫌がらせに対して動けずにいる場面や。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「後悔している状態」　後で、何かをしなかったことを悔やむ、という説明。ここは、その場で相手を見つめ、拳を握っている最中やね。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「腹立たしく思っている状態」　千代子への嫌がらせに怒りを感じながら、動けない自分とも闘っている。歯や拳の動作と合うで。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「行動を決めかねている状態」　動けないことだけなら近そう。でも、歯を食いしばり拳を握る、強い怒りが表せていない。単にどちらにしようか迷う場面とは違うな。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">オ</span><span class="opt">「行動を不安に思っている状態」　踏み出す怖さは確かにある。でも、問われた所で描かれる、相手や動けない自分への腹立たしさをまとめきれていない。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>一つの言葉より、前後の動作を合わせる</h3><p>「恐れていた」だけを見るとオに引かれそうや。でも、<ruby>傍線<rt>ぼうせん</rt></ruby>の前から続く歯や<ruby>拳<rt>こぶし</rt></ruby>の動作を合わせると、腹立たしい気持ちがはっきりする。そこを捉えたものを選ぶで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans5"><div class="ans-body">ウ</div><label class="reveal" for="ans5">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q6" style="--c:var(--c6);--cl:var(--cl6);--cd:var(--cd6)"><h2><span class="qnum"><span class="qe">🎉</span>問<span class="tcy">6</span></span><span class="qtitle">意地悪な者が意識する「自分の背後」の「自分」</span></h2><h3><span class="h3e">💡</span>「自分」は、いつも主人公とは限らないんやね</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>⑥の「自分の背後」で、「自分」がだれを指すかを答える問題や。「自分」という語を見ると、篤義だと決めたくなるけど、文の主語に沿って確かめるで。</p><h3><span class="h3e">💡</span>長い一文を、話題ごとに分ける</h3><p>ここでは、「千代子に向かって<ruby>中傷<rt>ちゅうしょう</rt></ruby>めいた言葉を言い放っている者」が登場する。その者は、千代子の目を見ない。そして、その者の目は、自分の背後を意識しているように見える。</p><p>つまり、<strong>意地悪な言葉を言う人が、その人自身の背後にいる仲間を気にしている</strong>んや。「背後に篤義がいる」と断定する文ではないで。</p><h3><span class="h3e">💡</span>「その者の目」が、主語をつなぐ目印</h3><p>篤義は、その相手をじっと見ている人。相手が見ている先と、篤義が見ている相手を混ぜないようにすると、「自分」の指す人が見つかるな。</p><h3><span class="h3e">💡</span>人物名を作らず、本文の説明で答える</h3><p>この相手には、ここで固有の名前は出ていない。だから、どういう人かを本文の言葉でまとめる。「<ruby>中傷<rt>ちゅうしょう</rt></ruby>」は、ありもしないことなどを言って相手を傷つけること。下の形なら、指す人がはっきりするで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans6"><div class="ans-body">中傷めいた言葉を言い放っている者。</div><label class="reveal" for="ans6">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q7" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">⭐</span>問<span class="tcy">7</span></span><span class="qtitle">「理解できなかった」とほぼ同じ、六字の語句</span></h2><h3><span class="h3e">📖</span>意味の近い語を、本文から探す問題</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>⑦の「理解できなかった」と、ほぼ同じ意味の語句を、本文から六字で抜き出す。自分で「わからなかった」と書くのではなく、本文にある言葉を探すんやね。</p><h3><span class="h3e">📖</span>飴を差し出した場面の、少し前へ戻る</h3><p>篤義は、千代子に飴を渡す。千代子は、その理由が分からないような<ruby>表情<rt>ひょうじょう</rt></ruby>をする。直前には、篤義を見つめる千代子の様子を、</p><blockquote><p>意味がのみこめない</p></blockquote><p>という<ruby>表情<rt>ひょうじょう</rt></ruby>だと説明している。ここなら「理解できない」と、意味が重なるな。</p><h3><span class="h3e">💡</span>「のみこむ」は、食べ物だけの言葉やない</h3><p>この場面で飴を飲み込めない、と言っているのではないで。「話の意味をのみこむ」は、意味や事情を理解すること。後ろの「理解できなかった」が、その言い換えにもなっているんや。</p><h3><span class="h3e">💡</span>「意味が」は入れず、六字を取る</h3><p>「の・み・こ・め・な・い」で<strong><span class="tcy">6</span>字</strong>。前の「意味が」まで取ると字数が増えるので、語句の中心だけを抜き出すで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans7"><div class="ans-body">のみこめない</div><label class="reveal" for="ans7">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q8" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">🌈</span>問<span class="tcy">8</span></span><span class="qtitle">「あんなこと」は、篤義のどの発言？</span></h2><h3><span class="h3e">🤔</span>後悔しているのは、何を言ったことやろ</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>⑧の「あんなこと」が示す一文を探し、初めの五字を答える問題や。まず「何を後悔しているのか」を、直前の考えと結びつけるで。</p><h3><span class="h3e">💡</span>「ウソ言うてしもうた」が目印になる</h3><p>篤義は、歩きながら、嘘を言ってしまったと気持ちが沈む。ほんとうは、味方だと伝えたかったのかもしれない。でも、<ruby>実際<rt>じっさい</rt></ruby>に千代子へ言ったのは、父が持っていけと言ったので、受け取らないと自分が叱られる、という説明やった。</p><blockquote><p>「父ちゃんが、持っていってやれ言うたけん。</p></blockquote><p>この文を目印に戻れるな。父が本当にそう言った、という場面はない。篤義自身が「ウソ」と認めているので、父の言いつけを理由にした、この発言が指示内容や。</p><h3><span class="h3e">💡</span>「バスで帰ったら」だけへ戻らない</h3><p>初めのバスのすすめにも、言葉がうまく届かない場面はあった。でも、「あんなこと」のすぐ前は、飴を渡し、父の言いつけだと説明し、嘘を悔やむ場面。時間の近さと「ウソ」の内容を合わせると、指す発言をしぼれるで。</p><h3><span class="h3e">💡</span>本文の初めのかぎかっこも、一字に数える</h3><p>答えの五字は「<strong>「・父・ち・ゃ・ん</strong>」。小さい「ゃ」も一字や。ここでは、本文の発言の始まりにある「も含めて、五字分を写す。五字の終わりは「ん」なので、その後ろに閉じかっこを足さないで答えるんやね。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans8"><div class="ans-body">「父ちゃん</div><label class="reveal" for="ans8">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q9" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🎯</span>問<span class="tcy">9</span></span><span class="qtitle">消極的な<ruby>態度<rt>たいど</rt></ruby>から、<ruby>積極<rt>せっきょく</rt></ruby>的な<ruby>態度<rt>たいど</rt></ruby>へ</span></h2><h3><span class="h3e">💡</span>気持ちの名前やなく、<ruby>態度<rt>たいど</rt></ruby>の表れを二つ</h3><p>前半と後半の篤義の<ruby>態度<rt>たいど</rt></ruby>を<ruby>表す<rt>あらわす</rt></ruby>言葉を、四〜十字でそれぞれ抜き出す問題や。前半は消極的、後半は<ruby>積極<rt>せっきょく</rt></ruby>的、と枠が示されている。どの動作や話し方が、その違いを表しているかを見たいな。</p><h3><span class="h3e">💡</span>前半は、次の言葉が出ないところ</h3><p>バスの話の後、篤義は、千代子の気持ちを傷つけたように感じる。言いたいことはあるのに、ちょうどよい言葉が出ず、「ちょっとのあいだしどろもどろした」とある。</p><p>「しどろもどろ」は、話の順や言葉が乱れて、うまく話せない様子。この<strong><span class="tcy">6</span>字</strong>が、前半の消極的な<ruby>態度<rt>たいど</rt></ruby>を<ruby>表す<rt>あらわす</rt></ruby>な。</p><h3><span class="h3e">💡</span>後半は、走って呼び止めるところ</h3><p>飴を持って店から出た篤義は、遠くの千代子を、</p><blockquote><p>大きな声を張りあげて</p></blockquote><p>呼び止める。少し前には、人前で踏み出すのを極度に恐れていたのに、ここでは、自分から走って行き、声を出している。この<strong><span class="tcy">10</span>字</strong>なら、<ruby>積極<rt>せっきょく</rt></ruby>的になったことが動作として見えるで。</p><h3><span class="h3e">💡</span>「最後まで完璧に伝えられた」とは言わない</h3><p>篤義は、後で自分の嘘に沈む。だから、もう何も怖くなくなったとか、気持ちが全部伝わったとまでは言えない。それでも、前半のように言葉を詰まらせるだけやなく、自分から動いた。その違いを答えるんやね。</p><h3><span class="h3e">💡</span>二つの字数と、前後の順番を確認する</h3><p>Aは前半の「しどろもどろ」、Bは後半の「大きな声を張りあげて」。どちらも四〜十字に収まっているで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans9"><div class="ans-body">A＝しどろもどろ　B＝大きな声を張りあげて</div><label class="reveal" for="ans9">👆 タップして答えを見る</label></div></div></section><section class="card outro" id="outro"><h2 class="intro-h">🧭 九問をならべてみると</h2><h3><span class="h3e">💡</span>思いやるだけやなく、動いてみた。でも、まだ難しい</h3><p>篤義は、千代子を助けたいと思っている。その気持ちがあっても、周りの目は怖いし、言葉もぴったり出てこない。それでも、飴を手に走り、声を出して呼び止めた。</p><ul class="timeline"><li><span class="feel">💭</span>前半：言葉がうまく出ず、千代子の助け舟を受ける。</li><li><span class="feel">💭</span>途中：相手の苦しみを、自分の痛みとして感じる。</li><li><span class="feel">💭</span>後半：怖さを越えて、自分から走り、呼び止める。</li><li><span class="feel">💭</span>その後：伝えたいことと、口にした言葉の違いに悩む。</li></ul><p>人物の「変化」は、すっきりした成功だけとは限らない。動けたところと、まだ伝えられなかったところを分けて読むと、この物語の気持ちを、無理に一つへまとめずに理解できるんやね。</p><div class="ending">🎊 おつかれさま！　ここまで読めたらバッチリやで 🎊</div></section>
+</main>
+<div class="hint" id="hint">👈 左にスクロールして読んでいこう</div>
+<script>
+(function(){
+  var book=document.getElementById('book'),prog=document.getElementById('prog'),hint=document.getElementById('hint');
+  // マウスホイールの上下 → 左右スクロール
+  book.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ book.scrollLeft-=e.deltaY; e.preventDefault(); }
+  },{passive:false});
+  function upd(){
+    var max=book.scrollWidth-book.clientWidth; var x=Math.abs(book.scrollLeft);
+    prog.style.width=(max>0?Math.min(100,x/max*100):0)+'%';
+    if(x>40) hint.classList.add('gone');
+  }
+  book.addEventListener('scroll',upd); window.addEventListener('resize',upd); upd();
+  // 答えをぜんぶ見る／かくす（個別のタップはCSSだけで動く）
+  var all=document.getElementById('allbtn'),shown=false;
+  all.addEventListener('click',function(){
+    shown=!shown;
+    document.querySelectorAll('.tg').forEach(function(c){ c.checked=shown; });
+    all.textContent=shown?'答えをかくす':'答えをぜんぶ見る';
+  });
+  // 問番号ジャンプ（縦書きなので、カードの右端を画面の右端にそろえる）
+  function jump(sel,smooth){
+    var t=document.querySelector(sel); if(!t) return;
+    var pad=parseFloat(getComputedStyle(book).paddingRight)||0;
+    var d=t.getBoundingClientRect().right-(book.getBoundingClientRect().right-pad);
+    book.scrollBy({left:d,top:0,behavior:smooth?'smooth':'auto'});
+    hint.classList.add('gone');
+  }
+  document.querySelectorAll('.chip').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); jump(a.getAttribute('href'),true); });
+  });
+  // 右端（はじまり）から表示。#q3 のように指定があればそこへ
+  function start(){ if(location.hash){ jump(location.hash,false); } else { book.scrollLeft=0; } upd(); }
+  start(); window.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>

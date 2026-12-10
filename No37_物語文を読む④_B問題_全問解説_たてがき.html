@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「物語文を読む④」B問題｜助けたい気持ちと、助ける方法の間で</title>
+<style>
+:root{
+  --bg:#fff8e7; --ink:#3b3024; --sub:#7a6a55; --card:#ffffff;
+  --c1:#ff7b54; --cl1:#ffe6dc; --cd1:#c94f2c;
+  --c2:#ffb02e; --cl2:#fff1cf; --cd2:#b87400;
+  --c3:#4cc37a; --cl3:#dff7e7; --cd3:#1f8a4c;
+  --c4:#4aa8ff; --cl4:#dfefff; --cd4:#1f6fc4;
+  --c5:#9b7bff; --cl5:#ebe4ff; --cd5:#6b4fd1;
+  --c6:#ff6fa8; --cl6:#ffe1ee; --cd6:#c93d78;
+  --ans:#fff6b3; --ansb:#f2b600;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  background:var(--bg);
+  background-image:radial-gradient(#ffd9a8 1.6px,transparent 1.7px),radial-gradient(#ffd9a8 1.6px,transparent 1.7px);
+  background-size:28px 28px;background-position:0 0,14px 14px;
+  color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Hiragino Sans","BIZ UDPGothic","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 上のバー（横書き） ===== */
+header.top{
+  flex:none;writing-mode:horizontal-tb;background:#fff;border-bottom:3px dashed #ffd27a;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+}
+.ttl{font-weight:800;font-size:clamp(15px,2.4vmin,20px);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ttl .badge{background:#ff7b54;color:#fff;border-radius:999px;padding:2px 10px;font-size:.8em}
+nav.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{white-space:nowrap;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.chip:active{transform:translateY(2px);box-shadow:none}
+#allbtn{font:inherit;font-weight:700;font-size:13px;border:2px solid #f2b600;background:var(--ans);color:#6b4f00;border-radius:999px;padding:4px 12px;cursor:pointer}
+.bar{flex:none;height:6px;background:#ffe8c2}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7b54,#ffb02e,#4cc37a,#4aa8ff,#9b7bff,#ff6fa8);transition:width .15s}
+/* ===== 本文（縦書き） ===== */
+main.book{
+  flex:1;min-height:0;writing-mode:vertical-rl;text-orientation:mixed;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  padding:18px 22px 18px 22px;
+  font-size:clamp(16px,2.3vmin,21px);line-height:2;letter-spacing:.05em;
+  font-feature-settings:"palt" 0;
+}
+.card{
+  background:var(--card);border:3px solid var(--c,#ffb02e);border-radius:22px;
+  padding:26px 28px;margin-left:30px;box-shadow:0 6px 0 var(--cl,#ffe6c7),0 10px 24px rgba(120,80,20,.08);
+}
+.card:last-child{margin-left:4px}
+.intro{--c:#ffb02e;--cl:#fff1cf}
+.outro{--c:#4cc37a;--cl:#dff7e7}
+.mascot{font-size:2.6em;line-height:1;text-orientation:upright;margin-left:.3em}
+h2{margin:0 0 0 1.2em;font-size:1.25em;line-height:1.6}
+.intro-h{color:#b87400;background:var(--cl);border-radius:999px;padding:.5em .35em;inline-size:fit-content}
+.q h2{display:flex;flex-direction:row;align-items:center;gap:.7em;background:var(--c);color:#fff;border-radius:999px;padding:.6em .45em;margin-left:1.4em}
+.qnum{background:#fff;color:var(--cd);border-radius:999px;padding:.35em .2em;font-weight:900;display:inline-flex;flex-direction:row;align-items:center;gap:.2em}
+.qe{text-orientation:upright;font-size:1.3em;line-height:1}
+.qtitle{font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+h3{font-size:1.05em;margin:.6em 0 .2em 1em;color:var(--cd,#b87400);background:var(--cl,#fff1cf);border-radius:999px;padding:.35em .3em;inline-size:fit-content;line-height:1.7;font-weight:800}
+.h3e{text-orientation:upright;margin-bottom:.3em}
+p{margin:0 0 0 .9em}
+strong{color:var(--cd,#c94f2c);font-weight:900;background:linear-gradient(to right,transparent 55%,var(--cl,#ffe6dc) 55%)}
+.tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+ruby{ruby-align:center} rt{font-size:.5em;color:var(--sub);letter-spacing:0;opacity:.95}
+blockquote{
+  margin:.2em 0 .2em 1em;padding:.6em .7em;background:#f7f4ee;border-right:6px solid var(--c,#ffb02e);border-radius:14px;
+  color:#4a3f33;font-weight:600;
+}
+blockquote p{margin-left:1em} blockquote p:first-child{margin-left:0}
+ul{margin:.2em 0 .2em 1em;padding:0;list-style:none}
+ul.plain li{margin-left:.6em;padding-right:1.1em;position:relative}
+ul.plain li::before{content:"●";position:absolute;right:0;top:.05em;color:var(--c,#ffb02e);font-size:.7em}
+ul.choices li{margin-left:.8em;background:#faf9f6;border-radius:16px;padding:.7em .6em;border:2px dashed #e5ddd0}
+.opt-head{display:flex;flex-direction:row;align-items:center;gap:.5em}
+.kana{display:inline-block;background:var(--c,#ffb02e);color:#fff;font-weight:900;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;text-orientation:upright;letter-spacing:0;flex:none}
+.opt{font-weight:700}
+.opt-body{margin-left:.7em;color:#5a4d3e}
+/* 答え */
+.answer{margin:.4em 0 .4em 1.1em;display:flex;flex-direction:column;align-items:stretch}
+.ans-tag{background:var(--ansb);color:#fff;font-weight:900;border-radius:999px;padding:.4em .2em;inline-size:fit-content;margin-left:.5em;text-align:center}
+.ans-wrap{position:relative;background:var(--ans);border:3px solid var(--ansb);border-radius:18px;padding:.8em .7em;}
+.ans-body{font-weight:900;font-size:1.08em;color:#5a3d00;transition:filter .35s;}
+.ans-body .note{display:block;margin-left:.6em;font-size:.8em;font-weight:700;color:#8a6a1a}
+ol.num{margin:0;padding:0;list-style:none} ol.num li{margin-left:.5em} ol.num li:first-child{margin-left:0}
+.ans-body ol.num li{margin-left:.9em} .ans-body ol.num li:first-child{margin-left:0}
+ol.num .n{text-orientation:upright;color:var(--cd,#b87400);font-weight:900;margin-bottom:.2em}
+.tg{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.tg:not(:checked) ~ .ans-body{filter:blur(7px);user-select:none}
+.tg:checked ~ .reveal{display:none}
+.reveal{position:absolute;inset:0;margin:auto;display:block;inline-size:fit-content;block-size:fit-content;font:inherit;font-weight:800;font-size:.9em;
+  writing-mode:horizontal-tb;background:#fff;border:2px solid var(--ansb);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 var(--ansb);white-space:nowrap}
+.reveal:active{transform:translateY(2px);box-shadow:none}
+/* まとめ */
+ul.timeline li{margin-left:.8em;background:var(--cl);border-radius:16px;padding:.6em .5em;font-weight:700}
+.feel{text-orientation:upright;font-size:1.4em;line-height:1;margin-bottom:.35em;display:inline-block}
+.ending{margin-left:1.2em;font-weight:900;color:#1f8a4c;font-size:1.1em}
+/* ヒント */
+.hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);writing-mode:horizontal-tb;
+  background:#3b3024;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;opacity:.92;animation:bob 1.2s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.hint.gone{display:none}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media (max-width:600px){
+  header.top{gap:6px 8px}
+  .ttl{flex-basis:100%}
+  nav.chips{margin-left:0;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  nav.chips::-webkit-scrollbar{display:none}
+  #allbtn{flex:none;font-size:12px;padding:4px 10px}
+  main.book{padding:12px 14px}
+  .card{padding:18px 18px;border-radius:18px;margin-left:18px}
+  .ttl{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl"><span class="badge">国語 No.37</span>「物語文を読む④」B問題</div>
+  <nav class="chips"><a class="chip" href="#q1" style="--c:var(--c1)">問1</a><a class="chip" href="#q2" style="--c:var(--c2)">問2</a><a class="chip" href="#q3" style="--c:var(--c3)">問3</a><a class="chip" href="#q4" style="--c:var(--c4)">問4</a><a class="chip" href="#q5" style="--c:var(--c5)">問5</a><a class="chip" href="#q6" style="--c:var(--c6)">問6</a><a class="chip" href="#q7" style="--c:var(--c1)">問7</a><a class="chip" href="#q8" style="--c:var(--c2)">問8</a><a class="chip" href="#q9" style="--c:var(--c3)">問9</a><a class="chip" href="#q10" style="--c:var(--c4)">問10</a><a class="chip" href="#q11" style="--c:var(--c5)">問11</a></nav>
+  <button id="allbtn" type="button">答えをぜんぶ見る</button>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<main class="book" id="book">
+<section class="card intro"><div class="mascot">🧒💭</div><h2 class="intro-h">助けたい気持ちと、助ける方法の間で</h2><p>この話には、かなり苦しい場面がある。病気の人を助けたいのに、今の自分には治す方法がない。医者の善之進は、そこでどんな言葉を選び、何を迷っているんやろ。難しい病気の名前を全部覚えるより、<strong>だれが、だれのために、何をしたいのか</strong>をつないで読むと、話が見えてくるで。</p><h3><span class="h3e">💡</span>「奥さん」が二人いるので、ここを分けておくな</h3><ul class="plain"><li><strong>善之進</strong>：医者。杉山さんを診に行く。</li><li><strong>真弓</strong>：善之進の娘。父が急いで出かけることに不満を言う。</li><li><strong>杉山さん</strong>：病気で苦しんでいる人。</li><li><strong>杉山さんの奥さん</strong>：夫を助けてほしいと善之進に頼む人。会話の「奥さん」は、この人を指している。</li></ul><p>善之進の妻、滝子も初めに登場するけど、杉山さんの家で話している「奥さん」は別の人なんやね。</p><h3><span class="h3e">💡</span><ruby>出来事<rt>できごと</rt></ruby>は、こんな順番で進んでいる</h3><ol class="num"><li><span class="n">①</span>善之進は食事の途中で呼び出され、すぐ診察へ向かおうとする。</li><li><span class="n">②</span>真弓に、患者や家族の気持ちを分からない医者にはなりたくないと話す。</li><li><span class="n">③</span>杉山さんの苦しみを和らげようとするが、病気を治す見込みはないと、奥さんに伝える。</li><li><span class="n">④</span>助けてほしいと願われ、治療効果を保証できない注射を使うことについて話す。</li><li><span class="n">⑤</span>家を出ても、奥さんに残した希望と、医学的な確かさの間で迷う。</li><li><span class="n">⑥</span>希望をすべて奪うことはできず、同時に医学の問題も越えられない中で、決心する。</li></ol><p>これは、善之進が生きる物語の中の<ruby>状況<rt>じょうきょう</rt></ruby>を読む問題や。本文で起きた処置や当時の研究の説明を、そのまま今の医療の決まりに置き換えず、人物の判断と気持ちを追っていくで。</p></section><section class="card q" id="q1" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">1</span></span><span class="qtitle">「たしなめた」「久しく」の意味</span></h2><h3><span class="h3e">🔁</span>言葉を入れ替えて、前後につながるか</h3><p>Aの「たしなめた」、Bの「久しく」に合う意味を、それぞれ四つから選ぶ問題や。言葉だけを覚えていても使えるけど、本文の<ruby>出来事<rt>できごと</rt></ruby>と合わせると確かめやすいな。</p><h3><span class="h3e">💡</span>Aは、娘のどんな発言の後？</h3><p>真弓は、患者に呼ばれることを「こっちの迷惑ぜんぜん考えてくれない」と言っている。それに対し、善之進は「実辺を言っちゃあいかん」と言い、苦しんでいる患者の身になってやるのが本当の医者だと話す。</p><p>「たしなめる」は、よくない言動を注意し、改めるよう促すことや。この場面では、患者への配慮を忘れた発言を、娘に注意しているな。</p><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「にらみつけた」　目つきでにらむ動作。言動を注意する意味とは違う。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「いましめた」　よくないことをしないよう注意する意味。Aに合う。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「悲しんだ」　悲しい気持ちになること。ここは娘へ注意している場面や。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「説得した」　相手を納得させること。「たしなめる」では、よくない言動を注意する点が中心なので、「いましめた」が合う。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>Bは、普段の父と違う姿が手がかり</h3><p>善之進がいつになく激しい声を出したので、真弓だけでなく龍馬や滝子も「久しくこのような大声をたてた善之進を見たことはない」と感じている。</p><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「長い間」　長い間、そんな大声を出す姿を見ていない。Bに合う。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「めったに」　頻度が少ないこと。「久しく」は、ここでは長い期間を示している。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「一度も」　過去に全くない、と言い切ってしまう。本文は、長い間見ていないという説明や。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「久しぶりに」　長い間なかったことが再び起きること。「久しぶりに見たことはない」とすると、文につながらないな。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>二つとも<ruby>記号<rt>きごう</rt></ruby>で書く</h3><p>Aは意味の中心、Bは時間の長さを見たら、候補が決まるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans1"><div class="ans-body">A＝イ　B＝ア</div><label class="reveal" for="ans1">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q2" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">✏️</span>問<span class="tcy">2</span></span><span class="qtitle">善之進のなりたくない「そんな医者」</span></h2><h3><span class="h3e">💡</span>「そんな」は、どんな内容を受けている？</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>①の「そんな医者」が、どんな医者なのかを、文中の言葉を使って二十五字以内で答える問題や。「そんな」の前に戻って、受けている内容を探すで。</p><h3><span class="h3e">💡</span>患者だけでなく、家族も並んでいる</h3><p>すぐ前で、善之進は、杉山さんの<ruby>容態<rt>ようだい</rt></ruby>が急変し、奥さんや家族は一秒でも早く医者が来るのを待っている、と話している。そして、</p><blockquote><p>病人の気持ち、その家族の気持ちがわからぬようなら、どんな医学者でも医者じゃあない。</p></blockquote><p>と続く。この「病人」と「家族」の二つを、「そんな」がまとめて受けているな。</p><h3><span class="h3e">💡</span>「知識のない医者」とは言っていないんやね</h3><p>むしろ、「どんな医学者でも」とある。医学の知識や研究の力があっても、患者や家族の気持ちが分からないのでは、本当の医者ではない、という考えなんや。</p><p>だから「病気を治せない医者」とするのも、この文の意味とは違う。善之進自身も治す方法がなく苦しむけど、ここで否定しているのは、相手の気持ちを分からないことや。</p><h3><span class="h3e">💡</span>二つの相手を残して、最後は「医者。」</h3><p>「病人の気持ち」と「その家族の気持ち」を両方入れる。下の<ruby>答案<rt>とうあん</rt></ruby>は句読点込みで<strong><span class="tcy">24</span>字</strong>なので、二十五字以内や。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans2"><div class="ans-body">病人の気持ち、その家族の気持ちがわからない医者。</div><label class="reveal" for="ans2">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q3" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🔥</span>問<span class="tcy">3</span></span><span class="qtitle">「オロオロ」は、奥さんのどんな状態？</span></h2><h3><span class="h3e">📖</span>説明を作るより、本文の言い換えを探す問題</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>②で、杉山さんの奥さんの声が「オロオロとしていた」とある。この心理状態を端的に<ruby>表す<rt>あらわす</rt></ruby>語句を、本文から抜き出すんやね。「端的に」は、短く、はっきり<ruby>表す<rt>あらわす</rt></ruby>こと。</p><h3><span class="h3e">📖</span>少し前の、家の中へ入る場面へ戻る</h3><p>善之進は、外見は静かでも、家人の心の動きが伝わってくると感じている。その文に、家人の「<ruby>狼狽<rt>ろうばい</rt></ruby>」という言葉がある。</p><p>「<ruby>狼狽<rt>ろうばい</rt></ruby>」は「ろうばい」と読み、驚いたり慌てたりして、どうしたらよいか分からなくなること。夫がひどい腹痛を訴え、熱もある。奥さんの声が落ち着かないのも、その<ruby>状況<rt>じょうきょう</rt></ruby>とつながるな。</p><h3><span class="h3e">💡</span>ただ「悲しい」だけでは足りない</h3><p>「悲しい」は、つらく思う気持ち。「オロオロ」では、さらに、慌てて落ち着かず、どうしたらよいか分からない様子がある。その意味を短く表した本文の言葉を選ぶんやね。</p><h3><span class="h3e">💡</span>漢字も、本文どおりに</h3><p>読みが難しくても、抜き出しなら、見つけた二字を一字ずつ写せばええで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans3"><div class="ans-body">狼狽</div><label class="reveal" for="ans3">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q4" style="--c:var(--c4);--cl:var(--cl4);--cd:var(--cd4)"><h2><span class="qnum"><span class="qe">👉</span>問<span class="tcy">4</span></span><span class="qtitle"><ruby>空欄<rt>くうらん</rt></ruby>A〜Fに入る六つの会話</span></h2><h3><span class="h3e">💡</span>六つは、だれの声なのか分けると見やすい</h3><p>本文の六つの<ruby>空欄<rt>くうらん</rt></ruby>に、会話を<ruby>記号<rt>きごう</rt></ruby>で入れる問題や。ここでは、<strong>善之進が「奥さん」と呼びかける声</strong>と、<strong>奥さんが「先生」と呼びかける声</strong>を分けると、候補がしぼれる。</p><p>全部を一度に組み合わせようとせず、一つの<ruby>空欄<rt>くうらん</rt></ruby>の前後だけをつなげてみるで。</p><h3><span class="h3e">💡</span>A・Bは、まだ同じ場所にいる</h3><p>Aの前では、病人の痛みが和らぎ、目を開けて「先生」と呼びかけている。看護婦が手を<ruby>拭い<rt>ぬぐい</rt></ruby>ている間にも、病人は先生を呼ぶ。Aには、短い「先生」が続く。</p><p>次に奥さんが廊下へ<ruby>膝<rt>ひざ</rt></ruby>をつく。Bでは、その奥さんが、夫の<ruby>容態<rt>ようだい</rt></ruby>を尋ねたいところ。「先生。主人は一体、どうなんでしょうか」が合うな。</p><h3><span class="h3e">💡</span>C・Dは、話す場所を移すやりとり</h3><p>Cの後ろで、善之進は隣の部屋を指さす。その前なら、奥さんにちょっと来てもらう「奥さん。一寸」が合う。</p><p>Dの後ろには、「善之進は棒だちに立ったまま、<ruby>襖<rt>ふすま</rt></ruby>のかげで声をひそめた」とある。ここでの呼びかけは、善之進から奥さんへの「奥さん」やね。</p><h3><span class="h3e">💡</span>E・Fは、返事をしてから大事な話へ</h3><p>Eは呼びかけられた奥さんの返事。「はい」が入る。Fの後ろには、善之進が伝えるのが一番苦しい瞬間だ、とある。夫を助ける見込みについて告げる前の、「奥さん。わしは……言いづらいが……」がつながるな。</p><h3><span class="h3e">💡</span>六つの<ruby>選択肢<rt>せんたくし</rt></ruby>を、入る場所と合わせる</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「先生。主人は一体、どうなんでしょうか」　夫の状態を聞く奥さんの言葉。Bへ。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「はい」　善之進の呼びかけを受ける奥さんの返事。Eへ。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「先生」　病人が善之進へ呼びかける声。Aへ。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「奥さん。わしは……言いづらいが……」　善之進が、言いにくい診断の話を始める。Fへ。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">オ</span><span class="opt">「奥さん」　声をひそめて話し始める善之進の呼びかけ。Dへ。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">カ</span><span class="opt">「奥さん。一寸」　奥さんに隣の部屋へ来てもらう呼びかけ。Cへ。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>AからFまで、順に戻す</h3><p>話し手、返事、その後の動きが自然につながっているかを確かめたら、<ruby>記号<rt>きごう</rt></ruby>を<ruby>空欄<rt>くうらん</rt></ruby>順に並べるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans4"><div class="ans-body">A＝ウ　B＝ア　C＝カ　D＝オ　E＝イ　F＝エ</div><label class="reveal" for="ans4">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q5" style="--c:var(--c5);--cl:var(--cl5);--cd:var(--cd5)"><h2><span class="qnum"><span class="qe">🕳️</span>問<span class="tcy">5</span></span><span class="qtitle">奥さんが「すべてを理解した」こと</span></h2><h3><span class="h3e">💡</span>「すべて」は、話の何もかもではないで</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>③の直前では、善之進が奥さんへ、言いづらそうに話を始めている。その途中で、奥さんは「もう、すべてを理解した」とある。何を分かったのかを、簡潔に説明する問題や。</p><h3><span class="h3e">📖</span>直前の「苦しい瞬間」と、その後の説明を合わせる</h3><p>善之進にとって、その言葉は、人に<ruby>苦悩<rt>くのう</rt></ruby>を与え、その人の運命を変えてしまうものだ、と書かれている。続きでは、善之進は、今の医学では手の施しようがないという内容を伝えているな。</p><p>ここから、奥さんが理解したのは、<strong>夫が助かる見込みがもうないこと</strong>だと分かる。善之進が細かく説明し終わる前に、その口ぶりで悟ったんやね。</p><h3><span class="h3e">💡</span>「治療が終わった」と取り違えない</h3><p>直前には痛みが和らぐ処置がある。でも、痛みが一時的に落ち着くことと、病気が治ることは同じやない。奥さんの悟った中身を「もう治った」とすると、その後の<ruby>懇願<rt>こんがん</rt></ruby>や涙につながらなくなるで。</p><h3><span class="h3e">🤔</span>「何を理解した？」へ戻してみる</h3><p>「主人が助かる見込みはもうないということ。」とすれば、理解した内容を短く示せる。下の<ruby>答案<rt>とうあん</rt></ruby>は<strong><span class="tcy">20</span>字</strong>や。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans5"><div class="ans-body">主人が助かる見込みはもうないということ。</div><label class="reveal" for="ans5">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q6" style="--c:var(--c6);--cl:var(--cl6);--cd:var(--cd6)"><h2><span class="qnum"><span class="qe">🎉</span>問<span class="tcy">6</span></span><span class="qtitle">沈黙の中の、善之進の心情</span></h2><h3><span class="h3e">💡</span>「……」に、気持ちの説明を入れる</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>④は、助けてほしいと<ruby>懇願<rt>こんがん</rt></ruby>された後の沈黙や。問題では、「善之進の［　］にさいなまれている。」の<ruby>空欄<rt>くうらん</rt></ruby>に合う、四十五字程度の表現を本文から探し、初めと最後の五字を答える。</p><p>「さいなまれる」は、強く苦しめられること。何に苦しめられているのかを<ruby>表す<rt>あらわす</rt></ruby>言葉が、最後に欲しいな。</p><h3><span class="h3e">💡</span>沈黙の直後は、助けたいのに方法がない</h3><p>善之進は目を閉じる。助ける方法があるなら、どんな手段を尽くしても助けたい。奥さんと同じ気持ちなのに、今は、願いに応える方法がない。</p><p>その気持ちをまとめる説明は、家を出た後に見つかる。深い疲れは、体だけでなく心の疲れでもあり、</p><blockquote><p>絶望的な一人の患者と、それを悲しむ家族たちにとりすがられながら、手を寄せようもない医者が感じる無力感</p></blockquote><p>が押し寄せた、と書かれている。「<ruby>無力感<rt>むりょくかん</rt></ruby>」は、何とかしたいのに、自分にはどうする力もないと感じることや。</p><h3><span class="h3e">💡</span>後ろの「自分の仕業」も近いけど、ここは分ける</h3><p>さらに後ろには、杉山さんや奥さんの苦しみが、自分のしたことのように感じられる説明がある。でも、今回の<ruby>空欄<rt>くうらん</rt></ruby>は、患者と家族に頼られながら救えないことへの心情。<ruby>直接<rt>ちょくせつ</rt></ruby>まとまっている「<ruby>無力感<rt>むりょくかん</rt></ruby>」で終わる範囲が合うな。</p><h3><span class="h3e">💡</span>五字ずつを、範囲の端から取る</h3><p>引用した範囲は<strong><span class="tcy">50</span>字</strong>。四十五字程度という目安に近く、<ruby>空欄<rt>くうらん</rt></ruby>へ入れると「<ruby>無力感<rt>むりょくかん</rt></ruby>にさいなまれている」とつながる。初めの五字は「絶・望・的・な・一」、最後の五字は「じ・る・無・力・感」や。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans6"><div class="ans-body">初め＝絶望的な一　最後＝じる無力感</div><label class="reveal" for="ans6">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q7" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">⭐</span>問<span class="tcy">7</span></span><span class="qtitle">人間の苦しみの上で光る星を、どう感じた？</span></h2><h3><span class="h3e">💡</span>星の性質を調べる問題ではないんやね</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>⑤では、星は、人間の苦しみの上で冷たく光り、地上の悲しみに関係なく朝や夜が来るように見えている。ここから読める善之進の心情を、四つから選ぶ問題や。</p><h3><span class="h3e">💡</span>「地上の悲しみをよそに」が決め手</h3><p>「よそに」は、ここでは、そのことに関係なく、という意味や。患者も家族も苦しみ、善之進も救えずにつらい。でも、星の光や自然の営みは、そんな人間の事情に合わせて変わってはくれない。</p><p>だから星を見て感じているのは、自然への安らぎより、<strong>人間がこれほど苦しんでいても、自然は変わらず続いていることへのやるせなさ</strong>なんやね。</p><h3><span class="h3e">💡</span><ruby>選択肢<rt>せんたくし</rt></ruby>を、強い言葉の違いまで比べる</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">自然が人間の苦しみを「あざ笑う」ようで、深い憤りを覚える。本文の「つめたく」は近いけど、笑われたとか、強く怒っているとまでは述べていない。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">自然は人間の苦しみに関係なく営みを続け、そのあり方を恨めしく思う。本文の「地上の悲しみをよそに」と重なるで。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">自然が苦しみを理解し、和らげてくれないことを悲しむ。「理解してくれるはずなのに」と、自然に人間のような役目を求めている説明になる。本文は、自然が関係なく存在することを見ているんや。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">人間界の苦しみを感じさせない自然を、心からうらやむ。自然に憧れたり、そこへ安らぎを求めたりする説明ではない。星は「つめたく」見えているな。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>「怒り」「憧れ」を足しすぎずに選ぶ</h3><p>人の心はつらいのに、自然はそのまま続く。その<ruby>隔たり<rt>へだたり</rt></ruby>への<ruby>恨め<rt>うらめ</rt></ruby>しさを表したものを選ぶで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans7"><div class="ans-body">イ</div><label class="reveal" for="ans7">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q8" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">🌈</span>問<span class="tcy">8</span></span><span class="qtitle">善之進が「言わざるをえなかった」言葉</span></h2><h3><span class="h3e">🤔</span>これから何を言ったか、前へ戻って探す</h3><p><ruby>傍線<rt>ぼうせん</rt></ruby>⑥は、奥さんの涙を見て、善之進は「ああ言わざるをえなかった」と思う所。その「ああ」が指す会話を探し、初めの五字を書く問題や。会話のかぎかっこは数えない。</p><h3><span class="h3e">💡</span>希望をすべて奪えなかったこととつなぐ</h3><p>善之進は、治る見込みがないことを告げている。奥さんが<ruby>懇願<rt>こんがん</rt></ruby>した後、希望を少しでも持たせるために、効果を保証できない注射を使うことを尋ねている。</p><blockquote><p>効き目があるか、否か、保証できませんが……ある注射をやってみますか。</p></blockquote><p>この会話が、医学的に確かな効果を約束できないのに、奥さんへ残した希望につながる。後で「約束しちまった」と迷うのも、この言葉のためなんやね。</p><h3><span class="h3e">💡</span>「助けて下さい」は、だれの言葉？</h3><p>近くには、奥さんの「助けて下さい」という<ruby>懇願<rt>こんがん</rt></ruby>もある。でも、今回聞かれているのは<strong>善之進が言った言葉</strong>。話し手を取り違えないようにするで。</p><h3><span class="h3e">💡</span>最初の五字だけを写す</h3><p>会話は見つかったけど、答え欄には全部を書くのではない。「効・き・目・が・あ」の五字を、かぎかっこなしで写すんやね。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans8"><div class="ans-body">効き目があ</div><label class="reveal" for="ans8">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q9" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🎯</span>問<span class="tcy">9</span></span><span class="qtitle">「あ」「い」に入る、数を<ruby>表す<rt>あらわす</rt></ruby>漢字</span></h2><h3><span class="h3e">💡</span>数字の計算やなく、決まった言い方やな</h3><p>「［あ］条の光もない」と「［い］策つきている」に入る、数を<ruby>表す<rt>あらわす</rt></ruby>漢字を一字ずつ答える問題や。本文の文脈と、言葉のまとまりを合わせるで。</p><h3><span class="h3e">💡</span>あは、どれほど暗いのか</h3><p>「条」は、細長い光などを数えるときに使う。善之進は、奥さんの希望を、ほんのわずかな光さえない暗い所へ落としてしまえない、と感じている。「一条の光もない」なら、細い一筋の光すらない、となるな。</p><h3><span class="h3e">💡</span>いは、手段がどれだけ残っているか</h3><p>「策」は、方法や手段のこと。「万策尽きる」は、あらゆる方法がなくなるという決まった言い方や。「万」は、本当に一万個を数えたわけではなく、考えられる多くの方法すべてを表している。</p><p>直後にも、どんな名医でも、言うのは同じ「<ruby>絶望<rt>ぜつぼう</rt></ruby>」という二文字だ、とある。もう方法がない説明とつながるな。</p><h3><span class="h3e">💡</span>答えは算用数字ではなく漢字一字</h3><p>あも、いも、数を<ruby>表す<rt>あらわす</rt></ruby>漢字を書く<ruby>条件<rt>じょうけん</rt></ruby>や。言葉へ戻して、「一条の光」「万策尽きる」と通るか確かめるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans9"><div class="ans-body">あ＝一　い＝万</div><label class="reveal" for="ans9">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q10" style="--c:var(--c4);--cl:var(--cl4);--cd:var(--cd4)"><h2><span class="qnum"><span class="qe">🚀</span>問<span class="tcy">10</span></span><span class="qtitle">決心するまでの迷いを、A〜Eに入れる</span></h2><h3><span class="h3e">💡</span>長いまとめ文は、五つの<ruby>空欄<rt>くうらん</rt></ruby>に分ける</h3><p>問題文は、善之進が約束したもの、その方法の医学的な問題、それでも見捨てられない理由をまとめている。★より後ろから、指定字数の言葉を抜き出す問題や。</p><p>本文の言葉を何となく順番に拾うより、<strong>各空欄が何を聞くか</strong>を先に分けると、迷いにくいな。</p><h3><span class="h3e">💡</span>A・B・Cは、方法と、その問題</h3><p>Aは五字で、「使うことを約束した［A］」。本文にある「抗ガン方法」が、その方法の名前や。「抗」は、対抗する、という向きの言葉。</p><p>Bは十一字で、「［B］ものであり」。本文では、医学的<ruby>原理<rt>げんり</rt></ruby>を説明できないうえ、その方法をすぐ人体へ展開するのは学問上の<ruby>飛躍<rt>ひやく</rt></ruby>だとある。ここなら「医学的<ruby>原理<rt>げんり</rt></ruby>をふまえない」が合う。</p><p>Cは六字で、「明らかな［C］であるから」。まだ説明・確認できていない段階を、一足飛びに進めることを「学問上の<ruby>飛躍<rt>ひやく</rt></ruby>」と呼んでいるな。</p><h3><span class="h3e">💡</span>D・Eは、分かっていても見捨てられない理由</h3><p>Dは三字で、患者や家族が置かれた<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>表す<rt>あらわす</rt></ruby>。「いかなる名医がみても」と続く説明に、「<ruby>絶望<rt>ぜつぼう</rt></ruby>」という二文字が出てくる。それを<ruby>状況<rt>じょうきょう</rt></ruby>の説明へつなぐ本文の「<ruby>絶望<rt>ぜつぼう</rt></ruby>的」が入る。</p><p>Eは五字で、患者や家族を見捨てることを許さない、自分の何か。「彼の人間的な心が許さなかった」とあるから、「人間的な心」やね。</p><h3><span class="h3e">💡</span>どちらかだけの人物にしない</h3><p>善之進は、医学の問題点を知らずに決めているのではない。ちゃんと分かっている。それでも、救いを求める人の希望をすべて奪えない。その二つが同時にあるから、迷いが深いんや。</p><p>五つはそれぞれ<strong><span class="tcy">5</span>字・<span class="tcy">11</span>字・<span class="tcy">6</span>字・<span class="tcy">3</span>字・<span class="tcy">5</span>字</strong>。助詞や文末を足さず、本文の語句として写すで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans10"><div class="ans-body">A＝抗ガン方法　B＝医学的原理をふまえない　C＝学問上の飛躍　D＝絶望的　E＝人間的な心</div><label class="reveal" for="ans10">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q11" style="--c:var(--c5);--cl:var(--cl5);--cd:var(--cd5)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">11</span></span><span class="qtitle">善之進は、どんな人？</span></h2><h3><span class="h3e">💡</span>一つの行動だけで決めず、初めと最後をつなぐ</h3><p>善之進の人物像を、四十字以内で答える問題や。知識が豊富な人、優しい人、だけでは、この話で特に描かれる姿がまだはっきりしない。どんな気持ちで人に向き合うかを探すで。</p><h3><span class="h3e">💡</span>初めは「病人の身になって」、後ろは「自分の仕業のよう」</h3><p>初めに善之進は、患者の身になってやるのが本当の医者だと娘へ話し、すぐ診察に向かう。患者の家でも、夫の苦しみや奥さんの涙を、自分と関わりのないこととして見ることができない。</p><p>後ろでは、それらがまるで自分のしたことのように感じられるほど、人の苦しみを自分の中で受け止めている。ここに、この人物の特徴があるな。</p><h3><span class="h3e">💡</span>「必ず人を救える人」とはしない</h3><p><ruby>実際<rt>じっさい</rt></ruby>には、自分に救う力がないことを痛感している。「治す力がある」と「人のために尽くそうとする」は違うんや。本文から言えるのは、苦しみを自分のものとして受け止め、それでも力を尽くそうとすること。</p><h3><span class="h3e">💡</span>気持ちと行動を、一文にする</h3><p>「他人の苦しみをどう捉えるか」と「その人にどう向き合うか」を合わせる。下の<ruby>答案<rt>とうあん</rt></ruby>は<strong><span class="tcy">36</span>字</strong>で、四十字以内。「人。」で終わるので、人物を答える形にもなるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans11"><div class="ans-body">人の苦しみを自分の苦しみとしてとらえ、人のために温かく、懸命につくす人。</div><label class="reveal" for="ans11">👆 タップして答えを見る</label></div></div></section><section class="card outro" id="outro"><h2 class="intro-h">🧭 11問をならべてみると</h2><h3><span class="h3e">💡</span>「助けたい」と「助けられる」は、同じではなかった</h3><p>善之進は、患者や家族の気持ちを強く受け止める人や。それでも、自分の気持ちが強いだけでは病気を治せない。だから、医学上の問題を理解しながら、人間として見捨てられないことに苦しんでいた。</p><ul class="timeline"><li><span class="feel">💭</span>話し手を確かめると、同じ「奥さん」の呼びかけも整理できる。</li><li><span class="feel">💭</span>「そんな」「ああ」は、その前のどの内容かを具体的に戻す。</li><li><span class="feel">💭</span>一時的に痛みが和らぐことと、治る見込みは分けて読む。</li><li><span class="feel">💭</span>人物像は、その人の考えと、実際の行動の両方からまとめる。</li></ul><p>つらい場面でも、登場人物を「正しい人」「間違った人」の一言にしてしまわず、何を分かっていて、何に迷っているかを分けると、その人の気持ちを追いやすくなるんやね。</p><div class="ending">🎊 おつかれさま！　ここまで読めたらバッチリやで 🎊</div></section>
+</main>
+<div class="hint" id="hint">👈 左にスクロールして読んでいこう</div>
+<script>
+(function(){
+  var book=document.getElementById('book'),prog=document.getElementById('prog'),hint=document.getElementById('hint');
+  // マウスホイールの上下 → 左右スクロール
+  book.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ book.scrollLeft-=e.deltaY; e.preventDefault(); }
+  },{passive:false});
+  function upd(){
+    var max=book.scrollWidth-book.clientWidth; var x=Math.abs(book.scrollLeft);
+    prog.style.width=(max>0?Math.min(100,x/max*100):0)+'%';
+    if(x>40) hint.classList.add('gone');
+  }
+  book.addEventListener('scroll',upd); window.addEventListener('resize',upd); upd();
+  // 答えをぜんぶ見る／かくす（個別のタップはCSSだけで動く）
+  var all=document.getElementById('allbtn'),shown=false;
+  all.addEventListener('click',function(){
+    shown=!shown;
+    document.querySelectorAll('.tg').forEach(function(c){ c.checked=shown; });
+    all.textContent=shown?'答えをかくす':'答えをぜんぶ見る';
+  });
+  // 問番号ジャンプ（縦書きなので、カードの右端を画面の右端にそろえる）
+  function jump(sel,smooth){
+    var t=document.querySelector(sel); if(!t) return;
+    var pad=parseFloat(getComputedStyle(book).paddingRight)||0;
+    var d=t.getBoundingClientRect().right-(book.getBoundingClientRect().right-pad);
+    book.scrollBy({left:d,top:0,behavior:smooth?'smooth':'auto'});
+    hint.classList.add('gone');
+  }
+  document.querySelectorAll('.chip').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); jump(a.getAttribute('href'),true); });
+  });
+  // 右端（はじまり）から表示。#q3 のように指定があればそこへ
+  function start(){ if(location.hash){ jump(location.hash,false); } else { book.scrollLeft=0; } upd(); }
+  start(); window.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>
