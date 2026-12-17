@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「随筆文を読む④」B問題｜名簿の中に、あの子がいた</title>
+<style>
+:root{
+  --bg:#fff8e7; --ink:#3b3024; --sub:#7a6a55; --card:#ffffff;
+  --c1:#ff7b54; --cl1:#ffe6dc; --cd1:#c94f2c;
+  --c2:#ffb02e; --cl2:#fff1cf; --cd2:#b87400;
+  --c3:#4cc37a; --cl3:#dff7e7; --cd3:#1f8a4c;
+  --c4:#4aa8ff; --cl4:#dfefff; --cd4:#1f6fc4;
+  --c5:#9b7bff; --cl5:#ebe4ff; --cd5:#6b4fd1;
+  --c6:#ff6fa8; --cl6:#ffe1ee; --cd6:#c93d78;
+  --ans:#fff6b3; --ansb:#f2b600;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  background:var(--bg);
+  background-image:radial-gradient(#ffd9a8 1.6px,transparent 1.7px),radial-gradient(#ffd9a8 1.6px,transparent 1.7px);
+  background-size:28px 28px;background-position:0 0,14px 14px;
+  color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Hiragino Sans","BIZ UDPGothic","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+/* ===== 上のバー（横書き） ===== */
+header.top{
+  flex:none;writing-mode:horizontal-tb;background:#fff;border-bottom:3px dashed #ffd27a;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+}
+.ttl{font-weight:800;font-size:clamp(15px,2.4vmin,20px);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ttl .badge{background:#ff7b54;color:#fff;border-radius:999px;padding:2px 10px;font-size:.8em}
+nav.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{white-space:nowrap;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:3px 11px;font-weight:700;font-size:13px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.chip:active{transform:translateY(2px);box-shadow:none}
+#allbtn{font:inherit;font-weight:700;font-size:13px;border:2px solid #f2b600;background:var(--ans);color:#6b4f00;border-radius:999px;padding:4px 12px;cursor:pointer}
+.bar{flex:none;height:6px;background:#ffe8c2}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7b54,#ffb02e,#4cc37a,#4aa8ff,#9b7bff,#ff6fa8);transition:width .15s}
+/* ===== 本文（縦書き） ===== */
+main.book{
+  flex:1;min-height:0;writing-mode:vertical-rl;text-orientation:mixed;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  padding:18px 22px 18px 22px;
+  font-size:clamp(16px,2.3vmin,21px);line-height:2;letter-spacing:.05em;
+  font-feature-settings:"palt" 0;
+}
+.card{
+  background:var(--card);border:3px solid var(--c,#ffb02e);border-radius:22px;
+  padding:26px 28px;margin-left:30px;box-shadow:0 6px 0 var(--cl,#ffe6c7),0 10px 24px rgba(120,80,20,.08);
+}
+.card:last-child{margin-left:4px}
+.intro{--c:#ffb02e;--cl:#fff1cf}
+.outro{--c:#4cc37a;--cl:#dff7e7}
+.mascot{font-size:2.6em;line-height:1;text-orientation:upright;margin-left:.3em}
+h2{margin:0 0 0 1.2em;font-size:1.25em;line-height:1.6}
+.intro-h{color:#b87400;background:var(--cl);border-radius:999px;padding:.5em .35em;inline-size:fit-content}
+.q h2{display:flex;flex-direction:row;align-items:center;gap:.7em;background:var(--c);color:#fff;border-radius:999px;padding:.6em .45em;margin-left:1.4em}
+.qnum{background:#fff;color:var(--cd);border-radius:999px;padding:.35em .2em;font-weight:900;display:inline-flex;flex-direction:row;align-items:center;gap:.2em}
+.qe{text-orientation:upright;font-size:1.3em;line-height:1}
+.qtitle{font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+h3{font-size:1.05em;margin:.6em 0 .2em 1em;color:var(--cd,#b87400);background:var(--cl,#fff1cf);border-radius:999px;padding:.35em .3em;inline-size:fit-content;line-height:1.7;font-weight:800}
+.h3e{text-orientation:upright;margin-bottom:.3em}
+p{margin:0 0 0 .9em}
+strong{color:var(--cd,#c94f2c);font-weight:900;background:linear-gradient(to right,transparent 55%,var(--cl,#ffe6dc) 55%)}
+.tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+ruby{ruby-align:center} rt{font-size:.5em;color:var(--sub);letter-spacing:0;opacity:.95}
+blockquote{
+  margin:.2em 0 .2em 1em;padding:.6em .7em;background:#f7f4ee;border-right:6px solid var(--c,#ffb02e);border-radius:14px;
+  color:#4a3f33;font-weight:600;
+}
+blockquote p{margin-left:1em} blockquote p:first-child{margin-left:0}
+ul{margin:.2em 0 .2em 1em;padding:0;list-style:none}
+ul.plain li{margin-left:.6em;padding-right:1.1em;position:relative}
+ul.plain li::before{content:"●";position:absolute;right:0;top:.05em;color:var(--c,#ffb02e);font-size:.7em}
+ul.choices li{margin-left:.8em;background:#faf9f6;border-radius:16px;padding:.7em .6em;border:2px dashed #e5ddd0}
+.opt-head{display:flex;flex-direction:row;align-items:center;gap:.5em}
+.kana{display:inline-block;background:var(--c,#ffb02e);color:#fff;font-weight:900;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;text-orientation:upright;letter-spacing:0;flex:none}
+.opt{font-weight:700}
+.opt-body{margin-left:.7em;color:#5a4d3e}
+/* 答え */
+.answer{margin:.4em 0 .4em 1.1em;display:flex;flex-direction:column;align-items:stretch}
+.ans-tag{background:var(--ansb);color:#fff;font-weight:900;border-radius:999px;padding:.4em .2em;inline-size:fit-content;margin-left:.5em;text-align:center}
+.ans-wrap{position:relative;background:var(--ans);border:3px solid var(--ansb);border-radius:18px;padding:.8em .7em;}
+.ans-body{font-weight:900;font-size:1.08em;color:#5a3d00;transition:filter .35s;}
+.ans-body .note{display:block;margin-left:.6em;font-size:.8em;font-weight:700;color:#8a6a1a}
+ol.num{margin:0;padding:0;list-style:none} ol.num li{margin-left:.5em} ol.num li:first-child{margin-left:0}
+.ans-body ol.num li{margin-left:.9em} .ans-body ol.num li:first-child{margin-left:0}
+ol.num .n{text-orientation:upright;color:var(--cd,#b87400);font-weight:900;margin-bottom:.2em}
+.tg{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.tg:not(:checked) ~ .ans-body{filter:blur(7px);user-select:none}
+.tg:checked ~ .reveal{display:none}
+.reveal{position:absolute;inset:0;margin:auto;display:block;inline-size:fit-content;block-size:fit-content;font:inherit;font-weight:800;font-size:.9em;
+  writing-mode:horizontal-tb;background:#fff;border:2px solid var(--ansb);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 var(--ansb);white-space:nowrap}
+.reveal:active{transform:translateY(2px);box-shadow:none}
+/* まとめ */
+ul.timeline li{margin-left:.8em;background:var(--cl);border-radius:16px;padding:.6em .5em;font-weight:700}
+.feel{text-orientation:upright;font-size:1.4em;line-height:1;margin-bottom:.35em;display:inline-block}
+.ending{margin-left:1.2em;font-weight:900;color:#1f8a4c;font-size:1.1em}
+/* ヒント */
+.hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);writing-mode:horizontal-tb;
+  background:#3b3024;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;opacity:.92;animation:bob 1.2s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.hint.gone{display:none}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media (max-width:600px){
+  header.top{gap:6px 8px}
+  .ttl{flex-basis:100%}
+  nav.chips{margin-left:0;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  nav.chips::-webkit-scrollbar{display:none}
+  #allbtn{flex:none;font-size:12px;padding:4px 10px}
+  main.book{padding:12px 14px}
+  .card{padding:18px 18px;border-radius:18px;margin-left:18px}
+  .ttl{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl"><span class="badge">国語 No.38</span>「随筆文を読む④」B問題</div>
+  <nav class="chips"><a class="chip" href="#q1" style="--c:var(--c1)">問1</a><a class="chip" href="#q2" style="--c:var(--c2)">問2</a><a class="chip" href="#q3" style="--c:var(--c3)">問3</a><a class="chip" href="#q4" style="--c:var(--c4)">問4</a><a class="chip" href="#q5" style="--c:var(--c5)">問5</a><a class="chip" href="#q6" style="--c:var(--c6)">問6</a><a class="chip" href="#q7" style="--c:var(--c1)">問7</a><a class="chip" href="#q8-1" style="--c:var(--c2)">問8(1)</a><a class="chip" href="#q8-2" style="--c:var(--c3)">問8(2)</a><a class="chip" href="#q9" style="--c:var(--c4)">問9</a><a class="chip" href="#q10" style="--c:var(--c5)">問10</a><a class="chip" href="#q11" style="--c:var(--c6)">問11</a></nav>
+  <button id="allbtn" type="button">答えをぜんぶ見る</button>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<main class="book" id="book">
+<section class="card intro"><div class="mascot">🧒💭</div><h2 class="intro-h">名簿の中に、あの子がいた</h2><p>同級生が集まると、二十年以上たってても、しゃべったとたん「ああ、あの子！」って分かる。そこに、一人だけ、どこを探しても顔が見つからない子がいたんや。</p><h3><span class="h3e">💡</span>「私」が知った順にたどってみる</h3><ol class="num"><li><span class="n">①</span>小学五年。転校してきた水瀧君と同じ道を帰る。ある日、別れの言葉もなく姿が見えなくなる。</li><li><span class="n">②</span>同級生が集まった日。名前を出しても、覚えている人は少ない。</li><li><span class="n">③</span>テレビの番組。会えたのは彼の両親。広島で彼に何が起きたかを聞く。</li><li><span class="n">④</span>その五年後。<ruby>朗読劇<rt>ろうどくげき</rt></ruby>の資料を開いて、彼の本当の姓名を名簿に見つける。</li><li><span class="n">⑤</span>今。舞台から子どもたちの顔を見ながら、これからも旅を続けたいと願う。</li></ol><p>冒頭の「切ない恋」の話をしてるのは、大人になった「私」やで。道端で彼を待ってた小学生のころには、まだ知らなかったことがあるんや。</p></section><section class="card q" id="q1" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">1</span></span><span class="qtitle">どうして「決して結ばれることのない」と言える？</span></h2><h3><span class="h3e">💡</span>「切ないから」やと、まだ同じ言葉のくり返しやな</h3><p>短く理由を書く問題。ここでいちばん強い言葉は「決して」。この先も二人が結ばれないとまで言えるわけを探そう。</p><h3><span class="h3e">💡</span>姿が消えたところで、いったん止まると？</h3><p>別れの言葉もない。「<ruby>疎開<rt>そかい</rt></ruby>したのだと思い」ってある。思っただけなら、また会えるかもしれへん。<ruby>実際<rt>じっさい</rt></ruby>に「私」は、大人になった彼を想像してテレビのご対面に行ってるよな。</p><h3><span class="h3e">💡</span>両親に会ったあと、何が分かった？</h3><p>八月六日、広島で作業に出たまま彼は戻らなかった。両親は手がかりを探し続けた。「私」も、その子が「この地上から消えてしまっていた」と受け止めてる。ここまで来ると、ただ遠くへ引っ越した話とは違うと分かる。</p><h3><span class="h3e">💡</span>誰に何が起こったかを「から」で結ぶ</h3><p>「私」が彼を好きだったことは<ruby>設問<rt>せつもん</rt></ruby>にあるで。相手がもう生きていないことを補えば、「決して」の理由になる。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans1"><div class="ans-body">この恋の相手は死んでしまったから。</div><label class="reveal" for="ans1">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q2" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">✏️</span>問<span class="tcy">2</span></span><span class="qtitle">三つの言葉を、その場面に合う意味に戻す</span></h2><h3><span class="h3e">💡</span>a・b・cで、別々に<ruby>記号<rt>きごう</rt></ruby>を一つずつ</h3><p>似た感じの言葉がいくつもあるな。何について使った言葉かを横にくっつけると、選びやすくなるで。</p><h3><span class="h3e">💡</span>a「切ない」のは、もう結ばれない恋</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">悲しみはある。でも「悲しくてしかたがない」だけやと、会いたいのに会えない胸の痛みが見えにくい。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「胸がしめつけられるようで、つらい」。もう会えない相手を今も大切に思う苦しさに合う。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「ほのかで、優しい」は淡い思い出には合いそう。でも「決して結ばれることのない」のつらさが抜ける。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「甘くて、はかない」も初恋らしく聞こえるな。ただ、短く終わったことだけでなく、今も胸が痛むんや。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>b「<ruby>他愛<rt>たあい</rt></ruby>もない」のすぐ後ろは「日々」</h3><p>同じ道を歩いたり、虫を探したり。大きな<ruby>出来事<rt>できごと</rt></ruby>もないまま過ぎた日々やね。</p><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「もろい」は壊れやすいこと。日々が急に終わったのは、このあとの出来事や。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「言葉では言い表せない」ほど特別な日々とは書いてへん。二人が口をきかなかったのとも別やね。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「情けない」なら、そんな日々を恥じたり、がっかりしたりするはず。そんな様子はないな。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「とりとめもない」なら、これといったこともない毎日を、そのまま言い表せる。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>c「<ruby>克明<rt>こくめい</rt></ruby>に」は、お母さんやお姉さんが書き残した様子</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">「大ざっぱに」ならだいたいのあらすじだけ。家にたどり着いて息を引き取るまでを詳しく残したことと反対や。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">「はっきりと」は近いな。でも、一つのことをはっきり書いても、途中の様子を省くことはあるよな。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">「細かく」なら、どんなふうに最期を迎えたか、細かなところまで書き残したと読める。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「熱心に」は書くときの気持ちや。ここは、どれほど詳しく様子が書かれているかの話やね。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>三つの組に戻すと</h3><p>胸の痛む恋、何げない日々、細かな記録。この順で、それぞれの組の<ruby>記号<rt>きごう</rt></ruby>を取るで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans2"><div class="ans-body">a＝イ　b＝エ　c＝ウ</div><label class="reveal" for="ans2">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q3" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🔥</span>問<span class="tcy">3</span></span><span class="qtitle">彼の後ろ姿に、何が見えた気がした？</span></h2><h3><span class="h3e">💡</span><ruby>空欄<rt>くうらん</rt></ruby>Ⅰを「彼の後ろ姿に」までつなぐ</h3><p>四つから一つ。顔を見てるのか、背中を見てるのかで、ずいぶん変わるで。</p><h3><span class="h3e">📖</span>家までついていったところへ戻る</h3><p>「家族と暮らしている雰囲気ではなかった」。その次に「そういえば」と思い返す。後ろ姿にも、家で感じたような寂しさが出てたんかな。</p><h3><span class="h3e">💡</span>似てる「陰」と「顔つき」を比べる</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">健康そうな肌と、ふと感じた寂しげな陰。初めに見た元気そうな姿と、あとから気づいた寂しさが両方入ってる。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">ほっぺは冒頭に出てくる。でも健康そうなところだけやと、家族と暮らしていないように思えた話からつながりにくい。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">寂しさは近い。でも後ろから顔つきは見えへんし、孤独にたえていたとまでは分からへん。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">「不吉な陰」なら、悪いことが起こりそうな感じ。あとで知る彼の運命を、このときに予感してたとは書いてないよ。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>「見たような記憶」と合うのは？</h3><p>背中からなんとなく感じたものやから、顔の形を言い切らず、寂しげな感じを残したものが合うな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans3"><div class="ans-body">ア</div><label class="reveal" for="ans3">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q4" style="--c:var(--c4);--cl:var(--cl4);--cd:var(--cd4)"><h2><span class="qnum"><span class="qe">👉</span>問<span class="tcy">4</span></span><span class="qtitle">「待ち人」の正確な姓名は？</span></h2><h3><span class="h3e">💡</span>名前を知ってるつもりで書くと、ここ迷うで</h3><p>「待ち人」が誰かを突き止めたら、もう一仕事。「正確な姓名」やから、名字も下の名前もいるんや。</p><h3><span class="h3e">📖</span>道端で虫を探すのは、いつも誰やった？</h3><p>いつもは彼がしゃがんで虫を捕まえてた。彼が消えたあと、同じ場所で同じことをしたのは「私」。今度は私のほうが、あの子が来るのを待ってたんやね。</p><h3><span class="h3e">💡</span>名前の手がかりはテレビの場面にある</h3><p>両親が出てきたところに「本当の姓名は」とあるで。胸の名札には「水」と「瀧」が残ってたから、思い出の中では「水瀧君」。ところが名簿で確かめた名字は「水永」なんや。</p><h3><span class="h3e">💡</span>「君」を外して四字にする</h3><p>名字が「水永」、名前が「龍男」。名札の二文字だけで答えなくてよかったな。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans4"><div class="ans-body">水永龍男</div><label class="reveal" for="ans4">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q5" style="--c:var(--c5);--cl:var(--cl5);--cd:var(--cd5)"><h2><span class="qnum"><span class="qe">🕳️</span>問<span class="tcy">5</span></span><span class="qtitle">③と⑥にひらがなを二字ずつ</span></h2><h3><span class="h3e">💡</span>まず、誰がしゃべってるか分ける</h3><p>③は同級生を見た「私」の心の声。⑥は彼の両親が「私」にお礼を言う場面や。<ruby>空欄<rt>くうらん</rt></ruby>の後ろまで声に出すと見つけやすい。</p><h3><span class="h3e">💡</span>③は「自分のことは［　］に上げて」</h3><p>みんなおじさん、おばさんになったなあ。あれ、自分も同じだけ年を取ってるやん。自分のことだけ横に置いといて、人のことを言ってるんやね。</p><h3><span class="h3e">💡</span>⑥は「あの子は［　］喜んでいるでしょう」</h3><p>両親は息子の気持ちを想像してる。覚えてくれてる人がいたら、きっと、どんなにか喜ぶやろう。その意味で「さぞ喜んでいるでしょう」とつながる。</p><h3><span class="h3e">💡</span>印刷されている字は足さない</h3><p>「棚に上げる」の「に」はもうあるで。棚をひらがなで二字。もう一つも「さ・ぞ」の二字や。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans5"><div class="ans-body">③＝たな　⑥＝さぞ</div><label class="reveal" for="ans5">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q6" style="--c:var(--c6);--cl:var(--cl6);--cd:var(--cd6)"><h2><span class="qnum"><span class="qe">🎉</span>問<span class="tcy">6</span></span><span class="qtitle">二十年以上たっても変わらないもの</span></h2><h3><span class="h3e">💡</span>④と同じ内容を<ruby>表す<rt>あらわす</rt></ruby>ことわざを一つ</h3><p>まず「変わるもの」と「変わらないもの」を分けてみよ。時間がたつのが早い、ということわざでもよさそうに見えるな。</p><h3><span class="h3e">💡</span>同級生の顔を見たときと、声を聞いたとき</h3><p>顔を見ると、みんな年を取ってる。ところが「口を開けば、ああ、あの子」とすぐ分かる。しゃべり出すと、子どものころのその人らしさが出るんやね。</p><h3><span class="h3e">💡</span><ruby>雀<rt>すずめ</rt></ruby>が大きくなっても、覚えてる動き</h3><p>小さいころのぴょんぴょん跳ねる動きを、年をとっても忘れへん、というたとえがある。「踊り」はここでは<ruby>雀<rt>すずめ</rt></ruby>の動きや。人に重ねたら、昔からのくせや性格が残るってことやね。</p><h3><span class="h3e">💡</span>人の幼いころをそのまま言う形もある</h3><p>「三つ子」の「三つ」は三歳。「百まで」は大人になってもずっと。どちらか一つ書けばええで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans6"><div class="ans-body">雀百まで踊り忘れず<span class="note">※「三つ子の魂百までも」も使えるで。</span></div><label class="reveal" for="ans6">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q7" style="--c:var(--c1);--cl:var(--cl1);--cd:var(--cd1)"><h2><span class="qnum"><span class="qe">⭐</span>問<span class="tcy">7</span></span><span class="qtitle">「私」が涙で終わらせたくなかったわけ</span></h2><h3><span class="h3e">💡</span>Aは三字、Bは九字。どちらも抜き出す</h3><p>「子どもをなくした［A］思い」と「これまでの［B］」。Aはどんな思いか。Bは何年も積み重なってきたものやな。</p><h3><span class="h3e">📖</span>カメラが迫る直前まで戻る</h3><p>両親が何をしてきたか、順番に追うと、手がかりを探し回り、<ruby>遺品<rt>いひん</rt></ruby>も見つからず、お墓さえ作れなかった。その二人の背中に、「私」は何を感じたんやろ。</p><blockquote><p>お二人の背負ってこられた長い長い時間の重さだった。</p></blockquote><h3><span class="h3e">💡</span>Aの言葉は、逆に少し先にある</h3><p>テレビの場面のすぐあと、「私」は両親に「また悲しいことを思い出させてしまった」とわびてる。ここに三字がある。目の前で自分が泣いて番組が終わっても、両親の何十年はそれだけで片づけられへんよな。</p><h3><span class="h3e">💡</span><ruby>空欄<rt>くうらん</rt></ruby>の前後を読んで数える</h3><p>「悲しい思い」の「思い」は書かない。「長い」を一つ落とすと七字やで。「長い・長い・時間・の・重さ」で二、二、二、一、二の九字になる。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans7"><div class="ans-body">A＝悲しい　B＝長い長い時間の重さ</div><label class="reveal" for="ans7">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q8-1" style="--c:var(--c2);--cl:var(--cl2);--cd:var(--cd2)"><h2><span class="qnum"><span class="qe">🌈</span>問<span class="tcy">8</span><span class="tcy">(1)</span></span><span class="qtitle">名簿の名前だけに引用の印がつくのは？</span></h2><h3><span class="h3e">💡</span>四十字以内で、印をつけた理由を書く</h3><p>「名前を目立たせるため」でも印の役目は言えそう。でも、何に気づいてほしくて目立たせたんやろ。</p><h3><span class="h3e">💡</span>名簿を開く前と、開いたあとで呼び方を比べる</h3><p>子どものころの思い出では「水瀧君」。両親が出てきたところで本当の姓名が分かる。さらに五年後、名簿にその姓名を見つけて「ちゃんといてくれた」と書いてる。</p><h3><span class="h3e">💡</span>仮に、別の子の名前やったら？</h3><p>知らない子の名前を見て「あの子がいてくれた」とは言えないよな。名簿に印刷された本名と、ずっと心の中で呼んできた名前。呼び方は二つでも、思い浮かべている少年は一人なんや。</p><h3><span class="h3e">💡</span>両方の名前を入れてつなぐ</h3><p>「同じ人物」を真ん中に置いて、印を使った目的を「示したいから。」で結ぶ。かぎかっこと<ruby>句点<rt>くてん</rt></ruby>も入れて三十九字やで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans8"><div class="ans-body">名前は「水永龍男」だが、私のいう「水瀧君」と同じ人物ということを示したいから。</div><label class="reveal" for="ans8">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q8-2" style="--c:var(--c3);--cl:var(--cl3);--cd:var(--cd3)"><h2><span class="qnum"><span class="qe">🎯</span>問<span class="tcy">8</span><span class="tcy">(2)</span></span><span class="qtitle">「ちゃんといてくれた」から遠い気持ちは？</span></h2><h3><span class="h3e">💡</span>今回は「適当でない」ものを二つ</h3><p>五つから合うものを選んで終わると、ちょうど逆になるやつや。合いそうなものを先によけてみよか。</p><h3><span class="h3e">📖</span>名前を探す手と、見つけたあとの言葉</h3><p>「まっ先に繰った」から、まず彼を探したかったんやね。⑦の「くれた」には、ただ名前があった以上に、見つけられてよかったという響きがある。</p><h3><span class="h3e">💡</span>気持ちが動いたのは、いつ？</h3><ul class="choices"><li><div class="opt-head"><span class="kana">ア</span><span class="opt">感動。何十年も心にいた人の名に出会えた。「いてくれた」に、胸が動いた感じがあるな。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">イ</span><span class="opt">緊張。探す前ならどきどきしたかもしれんけど、ここはもう名前を見つけたあとの言葉や。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">ウ</span><span class="opt">なつかしさ。名簿の文字に、昔いっしょの道を歩いた「水瀧君」が重なってる。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">エ</span><span class="opt">怒り。原爆をめぐる話やけど、この瞬間に誰かを責めたり、腹を立てたりする言葉はないで。</span></div><div class="opt-body"></div></li><li><div class="opt-head"><span class="kana">オ</span><span class="opt">安心感。「ちゃんと」には、名簿に名前が残っていてほっとした気持ちが合う。生きていたと分かったわけではないよ。</span></div><div class="opt-body"></div></li></ul><h3><span class="h3e">💡</span>よけた三つをもう一度見る</h3><p>胸が動く、なつかしい、ほっとする。この三つをよけて、残った二つの<ruby>記号<rt>きごう</rt></ruby>を書くで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans9"><div class="ans-body">イ・エ</div><label class="reveal" for="ans9">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q9" style="--c:var(--c4);--cl:var(--cl4);--cd:var(--cd4)"><h2><span class="qnum"><span class="qe">🚀</span>問<span class="tcy">9</span></span><span class="qtitle">五十歳を過ぎた「私」の中で、彼は十一歳のまま</span></h2><h3><span class="h3e">💡</span><ruby>空欄<rt>くうらん</rt></ruby>Ⅱに十一字ちょうど</h3><p>「十一歳の［　］のままで」。十一歳と十一字、同じ数でややこしいな。探すのは、そのころの彼の姿が目に浮かぶ十一字やで。</p><h3><span class="h3e">📖</span>直前の記念写真を探しても、写ってへん</h3><p>「彼の姿は見えない」とある。じゃあどこなら見える？　文章の最初で、<ruby>朗読劇<rt>ろうどくげき</rt></ruby>の中の「私」が、客席に初めて彼を紹介したところや。</p><blockquote><p>赤いほっぺと小麦色の肌を持つ少年がいました。</p></blockquote><h3><span class="h3e">💡</span>白い歯と、きりっとした目も出てきたよな</h3><p>そっちも彼の特徴やけど、冒頭なら顔と肌の二つを「と」でつないで、ちょうど「を持つ」の手前で切れる。「のままで」の前に置いても自然やね。</p><h3><span class="h3e">💡</span>小さい「っ」も一字</h3><p>赤・い・ほ・っ・ぺ・と・小・麦・色・の・肌。これで十一字。「を」から先は入れへんよ。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans10"><div class="ans-body">赤いほっぺと小麦色の肌</div><label class="reveal" for="ans10">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q10" style="--c:var(--c5);--cl:var(--cl5);--cd:var(--cd5)"><h2><span class="qnum"><span class="qe">🔍</span>問<span class="tcy">10</span></span><span class="qtitle">飛び出した男の子、劇が退屈やったんかな？</span></h2><h3><span class="h3e">💡</span>動きから分かることを短く書く</h3><p>「会場を出た」だけやったら、聞くのが嫌になったとも読める。出てからどうしたかで、意味が変わりそうやな。</p><h3><span class="h3e">💡</span>⑧の前後で、行きと帰りの速さを比べる</h3><p>最前列でおとなしく聞いていた。急に飛び出した。帰ってくるときも「転がるように」、しかもズボンのチャックを上げながらや。</p><h3><span class="h3e">💡</span>帰りも急いだのはなんで？</h3><p>トイレに行きたかったと考えたら、行きの速さは分かる。用が済んだあとまで大急ぎなんは、続きを少しでも聞き逃したくないからやろうな。席へ戻る速さが手がかりになる。</p><h3><span class="h3e">💡</span>行動から、男の子の気持ちへ</h3><p>「急いで戻った」は見えてること。そこから分かった「それほど劇を聞きたい」を、短くまとめるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans11"><div class="ans-body">朗読劇に強い興味をもっていること。</div><label class="reveal" for="ans11">👆 タップして答えを見る</label></div></div></section><section class="card q" id="q11" style="--c:var(--c6);--cl:var(--cl6);--cd:var(--cd6)"><h2><span class="qnum"><span class="qe">✏️</span>問<span class="tcy">11</span></span><span class="qtitle">「今年も来年も」旅を続けたいのはなぜ？</span></h2><h3><span class="h3e">💡</span>四十字以上五十字以内で、<ruby>筆者<rt>ひっしゃ</rt></ruby>の思いを書く</h3><p>「旅を続けたい」だけやと⑨のくり返しやね。どんな子に、何を届けて、そのあとどうしてほしいんやろ。</p><h3><span class="h3e">📖</span>二人につけた呼び名のところに戻る</h3><p>「チャックの男の子」は、大急ぎで席に戻ってきた子。「勝手な女の子」は、ほんまにわがままやったんかな。終演後の言葉を読んでみる。</p><blockquote><p>あたしが生きている間だけでも、いいから……、こういうことが起こらないでほしいです。</p></blockquote><h3><span class="h3e">💡</span>女の子が「こういうこと」を自分の時間に重ねた</h3><p>舞台で聞いたのは、原爆で子どもたちが命を奪われた話。それを昔の<ruby>出来事<rt>できごと</rt></ruby>として聞いて終わらず、自分が生きるこれからのことを考えたんや。そんな子に「一人でも大勢」会いたいから、また舞台に立つんやね。</p><h3><span class="h3e">💡</span>三つの材料を一文にする</h3><p>「原爆や戦争の何を」「どれだけの子に」「どうしてほしい」の順につなぐ。二人の呼び名は「子ども」にまとめると、句読点込みで四十五字になるで。</p><div class="answer"><div class="ans-tag">答え</div><div class="ans-wrap"><input type="checkbox" class="tg" id="ans12"><div class="ans-body">原爆や戦争のおそろしさ、悲惨さを、一人でも多くの子どもに語り伝え、考えてほしいという思い。</div><label class="reveal" for="ans12">👆 タップして答えを見る</label></div></div></section><section class="card outro" id="outro"><h2 class="intro-h">🧭 11問をならべてみると</h2><h3><span class="h3e">💡</span>初めの「ずっと続けていきたい」に戻ってみる</h3><p>初めに<ruby>朗読劇<rt>ろうどくげき</rt></ruby>を続けたいと書いたときは、まだ客席の子の話が出てきてない。最後まで読むと、どうして来年も、再来年も、って言ったのかが分かるな。</p><ul class="timeline"><li><span class="feel">💭</span>道端で待っていた「私」は、あの子にもう一度会いたかった。</li><li><span class="feel">💭</span>舞台に立つ「私」は、あの子たちの話を受け取ってくれる子に会いたい。</li></ul><p>「会いたい」相手を順番に追うと、初恋の思い出から<ruby>朗読劇<rt>ろうどくげき</rt></ruby>の旅まで、一本につながるね。</p><div class="ending">🎊 おつかれさま！　ここまで読めたらバッチリやで 🎊</div></section>
+</main>
+<div class="hint" id="hint">👈 左にスクロールして読んでいこう</div>
+<script>
+(function(){
+  var book=document.getElementById('book'),prog=document.getElementById('prog'),hint=document.getElementById('hint');
+  // マウスホイールの上下 → 左右スクロール
+  book.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ book.scrollLeft-=e.deltaY; e.preventDefault(); }
+  },{passive:false});
+  function upd(){
+    var max=book.scrollWidth-book.clientWidth; var x=Math.abs(book.scrollLeft);
+    prog.style.width=(max>0?Math.min(100,x/max*100):0)+'%';
+    if(x>40) hint.classList.add('gone');
+  }
+  book.addEventListener('scroll',upd); window.addEventListener('resize',upd); upd();
+  // 答えをぜんぶ見る／かくす（個別のタップはCSSだけで動く）
+  var all=document.getElementById('allbtn'),shown=false;
+  all.addEventListener('click',function(){
+    shown=!shown;
+    document.querySelectorAll('.tg').forEach(function(c){ c.checked=shown; });
+    all.textContent=shown?'答えをかくす':'答えをぜんぶ見る';
+  });
+  // 問番号ジャンプ（縦書きなので、カードの右端を画面の右端にそろえる）
+  function jump(sel,smooth){
+    var t=document.querySelector(sel); if(!t) return;
+    var pad=parseFloat(getComputedStyle(book).paddingRight)||0;
+    var d=t.getBoundingClientRect().right-(book.getBoundingClientRect().right-pad);
+    book.scrollBy({left:d,top:0,behavior:smooth?'smooth':'auto'});
+    hint.classList.add('gone');
+  }
+  document.querySelectorAll('.chip').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); jump(a.getAttribute('href'),true); });
+  });
+  // 右端（はじまり）から表示。#q3 のように指定があればそこへ
+  function start(){ if(location.hash){ jump(location.hash,false); } else { book.scrollLeft=0; } upd(); }
+  start(); window.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>
